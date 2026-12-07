@@ -1,35 +1,11 @@
-PALINDROID — EMERALD / BLACK WEBSITE PACK
-=========================================
+PALINDROID CLIENT PORTAL — EMERALD / BLACK
 
-WHAT'S INCLUDED
-- index.html       Main website page
-- style.css        Responsive emerald-and-black design
-- script.js        Mobile menu, current year, enquiry form behaviour
-- favicon.svg      Browser tab icon
+Start here: open SETUP.md. It explains how to connect your own Supabase project, enable sign-in, create the private project-request table, and deploy the AI endpoint securely.
 
-PREVIEW ON YOUR COMPUTER
-1. Extract this ZIP file.
-2. Open the extracted folder.
-3. Double-click index.html.
-4. It should open in your browser. An internet connection is needed for the Google Fonts.
+Preview: extract the ZIP and open index.html.
 
-BEFORE PUBLISHING
-1. Open script.js in a text editor.
-2. Find: const CONTACT_EMAIL = "YOUR_EMAIL@example.com";
-3. Replace YOUR_EMAIL@example.com with the email address where you want to receive enquiries.
-4. Save the file.
-
-PUBLISH TO NETLIFY
-1. Open Netlify and choose Add new project / Import an existing project.
-2. Connect the GitHub repository that contains these files, or use Netlify Drop to deploy the extracted folder.
-3. For a plain HTML site, use an empty build command and set the publish directory to "." if asked.
-
-PUBLISH TO CLOUDFLARE PAGES
-1. Put these files in the root of your GitHub repository.
-2. Connect the repository to Cloudflare Pages.
-3. Use no framework, no build command, and "." as the output directory if asked.
-
-IMPORTANT
-- This is a static front-end website. The enquiry form opens the visitor's email app; it does not save submissions to a database.
-- The sample work tiles are concept visuals, not real client projects.
-- The website is an original design using a dark editorial agency aesthetic and emerald accents. It does not copy another site's exact layout or assets.
+Important:
+- Replace the placeholders in config.js with your Supabase project URL and publishable key.
+- Run supabase/schema.sql in the Supabase SQL Editor.
+- The OpenAI API key belongs in Supabase Edge Function secrets only. Never paste it into browser code, config.js, or GitHub.
+- The included service plans are illustrative, not actual quotes or guaranteed prices.

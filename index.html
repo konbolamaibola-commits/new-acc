@@ -3,120 +3,241 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080b09">
-  <meta name="description" content="Palindroid creates thoughtful, high-performing websites for ambitious businesses.">
-  <title>Palindroid — Digital experiences, made distinct.</title>
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="theme-color" content="#080c09">
+  <meta name="description" content="Palindroid — thoughtful websites, clear project details, and one place to manage your build.">
+  <title>Palindroid — Digital, with direction.</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <div class="noise" aria-hidden="true"></div>
-  <header class="site-header">
-    <a class="brand" href="#home" aria-label="Palindroid home">
-      <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
-      <span>pali<span class="brand-light">ndroid</span><i>®</i></span>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Palindroid home">
+      <span class="brand-icon"><i></i><i></i><i></i><i></i></span>
+      <span>pali<span>ndroid</span><sup>®</sup></span>
     </a>
-    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false">
-      <span></span><span></span>
-    </button>
-    <nav class="main-nav" aria-label="Main navigation">
-      <a href="#services">Services</a>
-      <a href="#work">Selected work</a>
-      <a href="#process">Our process</a>
-      <a href="#about">About</a>
+    <nav class="primary-nav" aria-label="Main navigation">
+      <a href="#catalogue">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#plans">Plans</a>
     </nav>
-    <a class="header-cta" href="#contact">Start a project <span>↗</span></a>
+    <div class="nav-actions">
+      <button class="icon-button search-toggle" id="focus-search" aria-label="Focus service search" title="Search services">⌕</button>
+      <button class="more-button" id="more-button" aria-label="More options" aria-expanded="false" aria-controls="more-menu"><span></span><span></span><span></span></button>
+      <div class="more-menu" id="more-menu" hidden>
+        <div class="menu-kicker">EXPLORE PALINDROID</div>
+        <a href="#catalogue">Service catalogue <span>↗</span></a>
+        <button type="button" data-open="dashboard">My workspace <span>↗</span></button>
+        <button type="button" data-open="ai">AI project guide <span>✳</span></button>
+        <a href="#faq">Frequently asked questions <span>↗</span></a>
+        <a href="#about">About Palindroid <span>↗</span></a>
+        <a href="#contact">Contact <span>↗</span></a>
+        <div class="menu-foot">A CLEARER WAY TO BUILD ONLINE.</div>
+      </div>
+      <button class="button button-quiet" id="auth-open">Sign in</button>
+      <button class="button button-solid" id="request-open">Start a project <span>↗</span></button>
+    </div>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
   </header>
 
-  <main>
-    <section class="hero section-wrap" id="home">
+  <main id="top">
+    <section class="hero wrap">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="status-dot"></span> INDEPENDENT DIGITAL STUDIO <span class="eyebrow-line"></span> EST. 2026</div>
-        <h1>Make your<br>next move <span class="accent-word">matter<span class="asterisk">✳</span></span></h1>
-        <p class="hero-intro">We turn ambitious ideas into sharp, memorable websites that make businesses impossible to overlook.</p>
+        <div class="eyebrow"><b></b> INDEPENDENT DIGITAL STUDIO <span>PALINDROID / 001</span></div>
+        <h1>Make your next<br>move <em>mean more.</em></h1>
+        <p class="hero-lede">A considered website, a clearer brand presence, and a project experience that keeps everything in one place.</p>
         <div class="hero-actions">
-          <a class="button button-primary" href="#contact">Build something good <span>↗</span></a>
-          <a class="text-link" href="#work">Explore our approach <span>↓</span></a>
+          <button class="button button-solid button-large" id="hero-request">Start a project <span>↗</span></button>
+          <a class="button button-outline button-large" href="#catalogue">Explore services <span>↓</span></a>
         </div>
-        <div class="hero-footnote"><span class="tiny-cross">✳</span> Strategy-led. Design-focused. Built for what’s next.</div>
+        <div class="hero-note"><span class="spark">✳</span> Thoughtful design. Useful technology. Real progress.</div>
       </div>
-
-      <div class="hero-art" aria-label="Abstract emerald digital design composition">
-        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
-        <div class="art-glow"></div>
-        <div class="art-core"><div class="core-ring"></div><div class="core-symbol">P<span>.</span></div><div class="core-caption">IDEAS IN<br>MOTION</div></div>
-        <div class="float-card card-top"><span class="card-kicker">DIGITAL PRESENCE</span><strong>01<span>/</span>04</strong><div class="card-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="float-card card-bottom"><span class="mini-spark">✳</span><div><small>BUILT WITH INTENT</small><strong>Designed to move<br>your business forward.</strong></div></div>
-        <div class="art-index">FIG. 001 — THE STARTING POINT</div>
+      <div class="hero-showcase">
+        <div class="showcase-top"><span>PALINDROID / WORKSPACE</span><span class="live-indicator"><i></i> PROJECTS, MADE CLEAR</span></div>
+        <div class="showcase-screen">
+          <div class="screen-sidebar"><div class="side-logo">P.</div><i class="side-active"></i><i></i><i></i><i></i><div class="side-bottom">•••</div></div>
+          <div class="screen-main">
+            <div class="screen-heading"><span>OVERVIEW / YOUR NEXT IDEA</span><span class="screen-avatar">P</span></div>
+            <div class="screen-title">A good idea<br>starts <em>here.</em></div>
+            <div class="screen-subtitle">Your project, your progress, one clear space.</div>
+            <div class="screen-progress"><span></span></div>
+            <div class="screen-foot"><span>PROJECT STATUS</span><b>READY TO BEGIN <i>↗</i></b></div>
+          </div>
+        </div>
+        <div class="showcase-bottom"><span>FIG. 01 — A BETTER PROJECT EXPERIENCE</span><span>✳</span></div>
+        <div class="floating-note"><b>01</b><span>Less chasing.<br><strong>More creating.</strong></span></div>
       </div>
-      <div class="hero-side-note">DESIGN <span>+</span> DEVELOPMENT <span>+</span> DIRECTION</div>
+      <div class="hero-side">DESIGN <i>+</i> DEVELOPMENT <i>+</i> DIRECTION</div>
     </section>
 
-    <div class="ticker" aria-label="Palindroid services">
-      <div class="ticker-track"><span>THINK CLEARER</span><b>✳</b><span>DESIGN BETTER</span><b>✳</b><span>BUILD SMARTER</span><b>✳</b><span>THINK CLEARER</span><b>✳</b><span>DESIGN BETTER</span><b>✳</b><span>BUILD SMARTER</span><b>✳</b></div>
-    </div>
+    <div class="ticker"><div class="ticker-inner"><span>GOOD IDEAS, WELL BUILT</span><b>✳</b><span>WEB DESIGN</span><b>✳</b><span>USEFUL TECHNOLOGY</span><b>✳</b><span>ONE CLEAR WORKSPACE</span><b>✳</b><span>GOOD IDEAS, WELL BUILT</span><b>✳</b><span>WEB DESIGN</span><b>✳</b><span>USEFUL TECHNOLOGY</span><b>✳</b></div></div>
 
-    <section class="intro-section section-wrap" id="about">
-      <div class="section-label"><span>01 / THE STUDIO</span><span class="label-rule"></span><span>GOOD IDEAS DESERVE GOOD DESIGN</span></div>
-      <div class="intro-grid">
-        <h2>Not just another<br><span class="muted">website studio.</span></h2>
-        <div class="intro-text"><p class="large-copy">Your website should do more than look good. It should make people <em>get it</em>, trust you, and take the next step.</p><p>Palindroid brings clear thinking and considered design together to create digital experiences that feel distinct, work beautifully, and grow with your business.</p><a class="underlined-link" href="#contact">Let’s make it happen <span>↗</span></a></div>
+    <section class="section wrap" id="catalogue">
+      <div class="section-meta"><span>01 / SERVICE CATALOGUE</span><span class="meta-line"></span><span>FIND THE RIGHT STARTING POINT</span></div>
+      <div class="section-title-row">
+        <div><h2>What are we<br><em>building?</em></h2></div>
+        <p>Explore the kinds of digital projects we take on. Each service is shaped around your goals, not a one-size-fits-all template.</p>
+      </div>
+      <div class="catalogue-tools">
+        <label class="search-box"><span>⌕</span><input id="service-search" type="search" placeholder="Search services..." aria-label="Search services"><kbd> / </kbd></label>
+        <div class="filter-list" role="group" aria-label="Filter services">
+          <button class="filter-chip active" data-filter="all">All services</button>
+          <button class="filter-chip" data-filter="business">Business</button>
+          <button class="filter-chip" data-filter="commerce">Commerce</button>
+          <button class="filter-chip" data-filter="personal">Personal</button>
+        </div>
+      </div>
+      <div class="service-grid" id="service-grid">
+        <article class="service-card" data-category="business" data-search="business website company services professional">
+          <div class="service-card-top"><span>01 / BUSINESS</span><span class="status-pill"><i></i> MADE TO ORDER</span></div>
+          <div class="service-art art-business"><div class="art-browser"><span>YOUR BUSINESS, CLEARLY</span><b>01—</b></div><div class="art-big">Make it<br><em>known.</em></div><div class="art-bars"><i></i><i></i><i></i></div></div>
+          <div class="service-card-content"><div><h3>Business website</h3><p>A polished home for your business, built to explain what you do and help the right people take action.</p></div><button class="circle-arrow service-request" data-service="Business website" aria-label="Request Business website">↗</button></div>
+          <div class="service-card-foot"><span>COMPANY SITES</span><span>LEAD GENERATION</span><span>BRAND PRESENCE</span></div>
+        </article>
+        <article class="service-card" data-category="commerce" data-search="ecommerce online store shop products checkout">
+          <div class="service-card-top"><span>02 / COMMERCE</span><span class="status-pill"><i></i> MADE TO ORDER</span></div>
+          <div class="service-art art-commerce"><div class="commerce-sun"></div><div class="commerce-bag">P.</div><div class="commerce-type">A STORE<br>THAT <em>SELLS.</em></div></div>
+          <div class="service-card-content"><div><h3>Online store</h3><p>A clear shopping experience for your products, with thoughtful product pages and a smooth customer journey.</p></div><button class="circle-arrow service-request" data-service="Online store" aria-label="Request Online store">↗</button></div>
+          <div class="service-card-foot"><span>PRODUCT PAGES</span><span>SHOPPING FLOW</span><span>STOREFRONT</span></div>
+        </article>
+        <article class="service-card" data-category="personal" data-search="portfolio creator personal profile resume">
+          <div class="service-card-top"><span>03 / PERSONAL</span><span class="status-pill"><i></i> MADE TO ORDER</span></div>
+          <div class="service-art art-portfolio"><div class="portfolio-grid"></div><div class="portfolio-stamp">YOUR<br>POINT<br>OF VIEW</div><div class="portfolio-word">PORT<br>FOLIO<span>.</span></div></div>
+          <div class="service-card-content"><div><h3>Portfolio website</h3><p>A distinctive place to show your work, tell your story, and make a strong first impression.</p></div><button class="circle-arrow service-request" data-service="Portfolio website" aria-label="Request Portfolio website">↗</button></div>
+          <div class="service-card-foot"><span>CREATORS</span><span>FREELANCERS</span><span>PERSONAL BRANDS</span></div>
+        </article>
+        <article class="service-card" data-category="business" data-search="landing page campaign launch lead conversion">
+          <div class="service-card-top"><span>04 / CAMPAIGN</span><span class="status-pill"><i></i> MADE TO ORDER</span></div>
+          <div class="service-art art-landing"><div class="landing-orb"></div><div class="landing-copy">One page.<br><em>One clear goal.</em></div><div class="landing-cta">LET'S GO ↗</div></div>
+          <div class="service-card-content"><div><h3>Landing page</h3><p>A focused page for a launch, campaign, offer, or idea that needs a clear message and next step.</p></div><button class="circle-arrow service-request" data-service="Landing page" aria-label="Request Landing page">↗</button></div>
+          <div class="service-card-foot"><span>CAMPAIGNS</span><span>PRODUCT LAUNCHES</span><span>EVENTS</span></div>
+        </article>
+      </div>
+      <div class="empty-state" id="empty-services" hidden>No matching services. Try another search.</div>
+      <div class="catalogue-foot"><span>NOT SURE WHICH SERVICE FITS?</span><button class="text-button" data-open="ai">Ask the AI project guide <span>✳ ↗</span></button></div>
+    </section>
+
+    <section class="trust-band">
+      <div class="wrap trust-grid"><div><span class="trust-symbol">◎</span><h3>Clear scope</h3><p>Know what a project includes before it begins.</p></div><div><span class="trust-symbol">↗</span><h3>Visible progress</h3><p>Keep your requests together in your own workspace.</p></div><div><span class="trust-symbol">✳</span><h3>Useful guidance</h3><p>Get help shaping your brief before you submit it.</p></div></div>
+    </section>
+
+    <section class="section wrap" id="how">
+      <div class="section-meta"><span>02 / HOW IT WORKS</span><span class="meta-line"></span><span>FOUR CLEAR STEPS</span></div>
+      <div class="section-title-row"><h2>From first thought<br>to <em>live website.</em></h2><p>Good projects move forward when everyone knows what happens next.</p></div>
+      <div class="steps">
+        <article><span>01</span><div><h3>Share the idea</h3><p>Tell us about your business, your audience, and what you want your website to do.</p></div><b>↗</b></article>
+        <article><span>02</span><div><h3>Get a clear plan</h3><p>We review your brief and discuss scope, timing, and a suitable quote.</p></div><b>↗</b></article>
+        <article><span>03</span><div><h3>Design and build</h3><p>Your website takes shape with agreed milestones and feedback along the way.</p></div><b>↗</b></article>
+        <article><span>04</span><div><h3>Review and launch</h3><p>We test the details, make final checks, and prepare your website to go live.</p></div><b>↗</b></article>
       </div>
     </section>
 
-    <section class="services-section section-wrap" id="services">
-      <div class="section-label"><span>02 / WHAT WE DO</span><span class="label-rule"></span><span>FROM FIRST THOUGHT TO FINAL PIXEL</span></div>
-      <div class="section-heading-row"><h2>Good work.<br><span class="muted">Clear purpose.</span></h2><p>Focused digital services for people building something worth noticing.</p></div>
-      <div class="service-grid">
-        <article class="service-card service-featured"><div class="service-top"><span>01 — CORE</span><span class="service-icon">↗</span></div><div class="service-graphic graphic-web"><div class="browser-bar"><i></i><i></i><i></i><span>YOUR BRAND, ONLINE</span></div><div class="browser-content"><b>Make it<br>meaningful<span>.</span></b><div class="browser-lines"><i></i><i></i><i></i></div><div class="browser-button"></div></div></div><h3>Website design<br>& development</h3><p>Custom websites with thoughtful layouts, smooth interactions, and a clear path for your visitors.</p><div class="service-tags"><span>BUSINESS SITES</span><span>LANDING PAGES</span><span>PORTFOLIOS</span></div></article>
-        <article class="service-card"><div class="service-top"><span>02 — COMMERCE</span><span class="service-icon">↗</span></div><div class="service-graphic graphic-shop"><div class="shop-window"><div class="shop-sun"></div><div class="shop-item"></div><div class="shop-caption">GOOD THINGS<br>LIVE HERE.</div></div></div><h3>Online stores</h3><p>Simple, welcoming shopping experiences that help customers find what they need and buy with confidence.</p><div class="service-tags"><span>PRODUCT PAGES</span><span>STOREFRONTS</span></div></article>
-        <article class="service-card"><div class="service-top"><span>03 — DIRECTION</span><span class="service-icon">↗</span></div><div class="service-graphic graphic-strategy"><div class="strategy-circle">P<span>→</span></div><div class="strategy-lines"><i></i><i></i><i></i><i></i></div><span class="strategy-stamp">THINK<br>FORWARD</span></div><h3>Digital strategy</h3><p>Get the structure, message, and direction right before the build begins. Less guesswork, more purpose.</p><div class="service-tags"><span>PLANNING</span><span>USER JOURNEYS</span><span>CONTENT</span></div></article>
+    <section class="plans-section" id="plans">
+      <div class="wrap section">
+        <div class="section-meta"><span>03 / PROJECT APPROACH</span><span class="meta-line"></span><span>FLEXIBLE BY DESIGN</span></div>
+        <div class="section-title-row"><h2>Choose your<br><em>starting point.</em></h2><p>We scope each project around its pages, features, content, and timeline. Final pricing is shared after we understand what you need.</p></div>
+        <div class="plan-grid">
+          <article class="plan-card"><span class="plan-index">01 / ESSENTIAL</span><h3>Launch</h3><p>For a new idea or a simple online presence.</p><ul><li>Focused page or small website</li><li>Mobile-friendly layout</li><li>Contact details or enquiry CTA</li></ul><button class="text-button plan-request" data-plan="Launch">Discuss this plan ↗</button></article>
+          <article class="plan-card plan-featured"><span class="plan-index">02 / GROWTH <b>POPULAR START</b></span><h3>Grow</h3><p>For businesses ready for a more complete website.</p><ul><li>Multiple custom pages</li><li>Service or product sections</li><li>Enquiry and conversion features</li></ul><button class="text-button plan-request" data-plan="Grow">Discuss this plan ↗</button></article>
+          <article class="plan-card"><span class="plan-index">03 / CUSTOM</span><h3>Build out</h3><p>For a specific workflow or a more advanced brief.</p><ul><li>Custom functionality</li><li>Database or account features</li><li>Scoped integrations</li></ul><button class="text-button plan-request" data-plan="Build out">Discuss this plan ↗</button></article>
+        </div>
+        <p class="pricing-note">No made-up fixed prices. You receive a project-specific quote before work is agreed.</p>
       </div>
     </section>
 
-    <section class="work-section section-wrap" id="work">
-      <div class="section-label"><span>03 / THE POSSIBILITIES</span><span class="label-rule"></span><span>CONCEPT DIRECTIONS</span></div>
-      <div class="section-heading-row"><h2>Made to feel<br><span class="muted">like you.</span></h2><p>A few visual directions showing how we can shape a digital home around your brand.</p></div>
-      <div class="work-grid">
-        <article class="work-card work-wide"><div class="work-visual work-visual-one"><div class="mock-nav"><b>FORME.</b><span>STUDIO&nbsp;&nbsp; ABOUT&nbsp;&nbsp; CONTACT</span></div><div class="mock-big-type">Shape<br>your <i>space.</i></div><div class="mock-shape"></div><span class="mock-number">01 / INTERIOR STUDIO</span></div><div class="work-meta"><div><span>CONCEPT 01</span><h3>Forme — Interior studio</h3></div><span class="work-arrow">↗</span></div></article>
-        <article class="work-card"><div class="work-visual work-visual-two"><div class="mock-food-top">FIELD<br><small>GOOD FOOD. GOOD MOOD.</small></div><div class="mock-food-circle"></div><span class="food-label">FRESH<br>BY NATURE</span></div><div class="work-meta"><div><span>CONCEPT 02</span><h3>Field — Fresh goods</h3></div><span class="work-arrow">↗</span></div></article>
-        <article class="work-card"><div class="work-visual work-visual-three"><div class="mock-tech-grid"></div><span class="tech-label">NORTH / DIGITAL</span><div class="tech-type">Think<br>in <i>systems.</i></div><div class="tech-orb"></div></div><div class="work-meta"><div><span>CONCEPT 03</span><h3>North — Digital product</h3></div><span class="work-arrow">↗</span></div></article>
-      </div>
-      <p class="concept-note">These are illustrative concept directions, not completed client projects.</p>
-    </section>
-
-    <section class="process-section section-wrap" id="process">
-      <div class="section-label"><span>04 / HOW WE WORK</span><span class="label-rule"></span><span>NO MYSTERY. JUST GOOD PROCESS.</span></div>
-      <div class="process-heading"><h2>From “what if”<br>to <span class="accent-word">“there it is.”</span></h2><p>A straightforward process that keeps the work clear, collaborative, and moving.</p></div>
-      <div class="process-list">
-        <div class="process-item"><span class="process-num">01</span><div><h3>Tell us the idea</h3><p>Share what you’re building, what you need, and what success looks like.</p></div><span class="process-symbol">↗</span></div>
-        <div class="process-item"><span class="process-num">02</span><div><h3>Shape the direction</h3><p>We align on the goals, pages, features, and a clear project plan.</p></div><span class="process-symbol">↗</span></div>
-        <div class="process-item"><span class="process-num">03</span><div><h3>Design and build</h3><p>Your site comes together with regular check-ins and room for feedback.</p></div><span class="process-symbol">↗</span></div>
-        <div class="process-item"><span class="process-num">04</span><div><h3>Launch with confidence</h3><p>We test, polish, and help get your new website ready for the world.</p></div><span class="process-symbol">↗</span></div>
+    <section class="workspace-section" id="workspace">
+      <div class="wrap workspace-inner">
+        <div><div class="section-meta"><span>04 / YOUR WORKSPACE</span></div><h2>Everything about<br>your project, <em>together.</em></h2><p>Sign in to submit a request and see the requests linked to your account. Project updates appear here when the studio updates their status.</p><button class="button button-solid" data-open="dashboard">Open my workspace <span>↗</span></button></div>
+        <div class="workspace-preview"><div class="preview-head"><span>MY PROJECTS</span><span>•••</span></div><div class="preview-row"><i class="preview-dot"></i><div><b>Website project</b><small>Project details stay in one place</small></div><span class="preview-status">RECEIVED</span></div><div class="preview-row"><i class="preview-dot pale"></i><div><b>Next steps</b><small>We'll update the status as work progresses</small></div><span class="preview-status">TRACKED</span></div><div class="preview-foot">PRIVATE TO YOUR ACCOUNT <span>↗</span></div></div>
       </div>
     </section>
 
-    <section class="manifesto section-wrap">
-      <div class="manifesto-mark">✳</div><p>Less noise.<br>More <span>meaning.</span><br>Better digital.</p><div class="manifesto-bottom"><span>PALINDROID® — INDEPENDENT BY DESIGN</span><span>MADE FOR WHAT’S NEXT ↗</span></div>
+    <section class="ai-section section wrap" id="ai-section">
+      <div class="section-meta"><span>05 / AI PROJECT GUIDE</span><span class="meta-line"></span><span>START WITH A BETTER BRIEF</span></div>
+      <div class="ai-grid">
+        <div><div class="ai-badge"><span>✳</span> PALINDROID ASSIST</div><h2>Not sure where<br>to <em>start?</em></h2><p>Describe your idea in everyday language. The project guide can help you organise your thoughts, identify useful pages, and prepare a clearer brief.</p><button class="button button-solid" data-open="ai">Open AI project guide <span>↗</span></button><small class="ai-note">AI replies require a connected Supabase project and a server-side API key.</small></div>
+        <div class="ai-demo"><div class="ai-demo-top"><span class="ai-avatar">✳</span><div><b>Palindroid Assist</b><small>PROJECT PLANNING COMPANION</small></div><span class="ai-online"><i></i> READY</span></div><div class="demo-message">I want to start a small online store for handmade products.</div><div class="demo-reply">Great starting point. Let's shape the idea around three things: what you sell, who you sell to, and what customers need to do on the site.<br><br><span>01 — PRODUCT CATALOGUE &nbsp; 02 — PRODUCT DETAILS &nbsp; 03 — EASY ENQUIRY OR CHECKOUT</span></div><div class="demo-input">Ask about your website idea... <b>↗</b></div></div>
+      </div>
     </section>
 
-    <section class="contact-section section-wrap" id="contact">
-      <div class="section-label"><span>05 / YOUR TURN</span><span class="label-rule"></span><span>HAVE SOMETHING IN MIND?</span></div>
-      <div class="contact-grid"><div><h2>Let’s make<br>something <span class="accent-word">matter.</span></h2><p class="contact-copy">Tell us a little about your idea. We’ll take it from there.</p></div>
-      <form class="contact-form" id="project-form">
-        <label for="name">YOUR NAME</label><input id="name" name="name" type="text" placeholder="What should we call you?" required>
-        <label for="email">EMAIL ADDRESS</label><input id="email" name="email" type="email" placeholder="you@example.com" required>
-        <label for="project">WHAT ARE YOU LOOKING TO BUILD?</label><textarea id="project" name="project" rows="4" placeholder="A new website, online store, refresh..." required></textarea>
-        <button class="button button-primary form-button" type="submit">Send project enquiry <span>↗</span></button>
-        <p class="form-note">This opens your email app with your enquiry ready to send.</p>
-      </form></div>
+    <section class="faq-section" id="faq">
+      <div class="wrap section">
+        <div class="section-meta"><span>06 / GOOD TO KNOW</span><span class="meta-line"></span><span>QUESTIONS, ANSWERED</span></div>
+        <div class="faq-grid"><div><h2>A few things<br>you might <em>wonder.</em></h2><p>Still have a question? Send us a project enquiry and we'll take it from there.</p><a class="text-button" href="#contact">Get in touch ↗</a></div><div class="faq-list">
+          <details><summary>What happens after I submit a project request?<span>+</span></summary><p>Your request is saved to your account. The studio can review the details and contact you to discuss the next steps and a project-specific quote.</p></details>
+          <details><summary>Do you offer fixed prices?<span>+</span></summary><p>Projects vary by pages, features, content, and integrations. We discuss the scope first and share a quote before any work is agreed.</p></details>
+          <details><summary>Can I check my project later?<span>+</span></summary><p>Yes. Sign in with the same email address and open My Workspace to see the requests linked to your account.</p></details>
+          <details><summary>Can I ask the AI guide for website ideas?<span>+</span></summary><p>Yes. The guide can help you organise a brief and think through pages or features. Its suggestions are starting points, not a final quote or a substitute for a project discussion.</p></details>
+        </div></div>
+      </div>
     </section>
+
+    <section class="contact-section" id="contact"><div class="wrap contact-inner"><div><div class="section-meta"><span>07 / YOUR IDEA STARTS HERE</span></div><h2>Have a good one<br><em>in mind?</em></h2></div><div><p>Tell us what you're thinking. We'll help you find a clear next step.</p><button class="button button-dark" id="contact-request">Start a project <span>↗</span></button></div></div></section>
+    <section class="about-strip wrap" id="about"><span>PALINDROID® / INDEPENDENT DIGITAL STUDIO</span><p>Clear thinking. Considered design. Websites made with purpose.</p><a href="#top">BACK TO TOP ↑</a></section>
   </main>
 
-  <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>pali<span class="brand-light">ndroid</span><i>®</i></span></a><span class="footer-center">DIGITAL EXPERIENCES, MADE DISTINCT.</span><a class="back-top" href="#home">BACK TO TOP ↑</a><div class="footer-bottom"><span>© <span id="year"></span> PALINDROID STUDIO</span><span>INDEPENDENT DIGITAL STUDIO · INDIA</span><span>BUILT WITH INTENT <b>✳</b></span></div></footer>
+  <footer class="footer wrap"><a class="brand" href="#top"><span class="brand-icon"><i></i><i></i><i></i><i></i></span><span>pali<span>ndroid</span><sup>®</sup></span></a><div class="footer-links"><a href="#catalogue">Services</a><a href="#how">Process</a><a href="#faq">FAQs</a><a href="#contact">Contact</a></div><span class="footer-copy">© <span id="year"></span> PALINDROID STUDIO</span></footer>
+
+  <!-- Authentication dialog -->
+  <dialog class="modal" id="auth-dialog">
+    <form method="dialog" class="modal-close-row"><button class="close-button" aria-label="Close dialog">×</button></form>
+    <div class="modal-content">
+      <div class="modal-eyebrow">PALINDROID / ACCOUNT</div><h2 id="auth-title">Welcome <em>back.</em></h2><p class="modal-lede" id="auth-description">Sign in to manage your project requests.</p>
+      <div class="auth-switch"><button class="selected" type="button" data-auth-mode="signin">Sign in</button><button type="button" data-auth-mode="signup">Create account</button></div>
+      <form id="auth-form" class="stack-form">
+        <label id="name-label" hidden>Your name<input id="auth-name" type="text" autocomplete="name" placeholder="Your name"></label>
+        <label>Email address<input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+        <label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required></label>
+        <button class="button button-solid full-button" type="submit" id="auth-submit">Sign in <span>↗</span></button>
+        <p class="form-message" id="auth-message" role="status"></p>
+      </form>
+      <p class="modal-small">Your account is managed securely by Supabase when connected.</p>
+    </div>
+  </dialog>
+
+  <!-- New project request dialog -->
+  <dialog class="modal wide-modal" id="request-dialog">
+    <form method="dialog" class="modal-close-row"><button class="close-button" aria-label="Close dialog">×</button></form>
+    <div class="modal-content">
+      <div class="modal-eyebrow">PALINDROID / NEW REQUEST</div><h2>Tell us what you're <em>building.</em></h2><p class="modal-lede">A few details help us understand your idea. You can add more context later.</p>
+      <form id="project-form" class="stack-form">
+        <div class="two-fields"><label>Project name<input name="project_name" required maxlength="90" placeholder="e.g. My new online store"></label><label>Service<select name="service_type" id="request-service" required><option value="">Choose a service</option><option>Business website</option><option>Online store</option><option>Portfolio website</option><option>Landing page</option><option>Custom project</option></select></label></div>
+        <div class="two-fields"><label>Estimated budget<select name="budget"><option value="Not sure yet">Not sure yet</option><option>Under ₹10,000</option><option>₹10,000–₹25,000</option><option>₹25,000–₹50,000</option><option>₹50,000+</option></select></label><label>Preferred timeline<select name="timeline"><option>Flexible</option><option>Within 2–4 weeks</option><option>Within 1–2 months</option><option>More than 2 months</option></select></label></div>
+        <label>Tell us about the project<textarea name="details" rows="4" maxlength="3000" placeholder="What does your business do? Who is the website for? What should visitors be able to do?" required></textarea></label>
+        <button class="button button-solid full-button" type="submit">Submit project request <span>↗</span></button>
+        <p class="form-message" id="project-message" role="status"></p>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Workspace dialog -->
+  <dialog class="modal wide-modal" id="dashboard-dialog">
+    <form method="dialog" class="modal-close-row"><button class="close-button" aria-label="Close dialog">×</button></form>
+    <div class="modal-content">
+      <div class="modal-eyebrow">PALINDROID / PRIVATE WORKSPACE</div>
+      <div class="dashboard-heading"><div><h2>Your <em>workspace.</em></h2><p class="modal-lede" id="dashboard-email">Your project requests in one place.</p></div><button class="text-button" id="signout-button">Sign out ↗</button></div>
+      <div class="dashboard-toolbar"><span>YOUR PROJECT REQUESTS</span><button class="button button-small button-solid" id="dashboard-new-request">+ New request</button></div>
+      <div id="project-list" class="project-list"><div class="loading-row">Sign in to see your projects.</div></div>
+      <p class="modal-small">Only requests belonging to your signed-in account are shown here.</p>
+    </div>
+  </dialog>
+
+  <!-- AI guide dialog -->
+  <dialog class="modal ai-modal" id="ai-dialog">
+    <form method="dialog" class="modal-close-row"><button class="close-button" aria-label="Close dialog">×</button></form>
+    <div class="modal-content">
+      <div class="modal-eyebrow">✳ PALINDROID ASSIST / AI PROJECT GUIDE</div><h2>Let's shape your <em>idea.</em></h2><p class="modal-lede">Ask for help with website pages, features, content, or your project brief.</p>
+      <div class="chat-window" id="chat-window"><div class="chat-bubble assistant-bubble">Hi! Tell me what you're planning to build. I'll help you organise the idea into a clearer website brief.</div></div>
+      <form id="chat-form" class="chat-form"><input id="chat-input" autocomplete="off" maxlength="1200" placeholder="Describe your website idea..." required><button class="button button-solid" type="submit" aria-label="Send message">Send ↗</button></form>
+      <p class="modal-small">AI suggestions may need review. Do not enter passwords, private account details, or sensitive information.</p>
+      <p class="form-message" id="chat-message" role="status"></p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
