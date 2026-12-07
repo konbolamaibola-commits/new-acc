@@ -278,7 +278,8 @@ $("#project-form").addEventListener("submit", async event => {
     setMessage($("#auth-message"), "Sign in to submit your project request.");
     return;
   }
-  const formData = new FormData(event.currentTarget);
+ const form = event.currentTarget;
+const formData = new FormData(form);
   const payload = {
     user_id: currentUser.id,
     project_name: String(formData.get("project_name") || "").trim(),
@@ -293,7 +294,7 @@ $("#project-form").addEventListener("submit", async event => {
   try {
     const { error } = await supabase.from("project_requests").insert(payload);
     if (error) throw error;
-    event.currentTarget.reset();
+    form.reset();
     setMessage($("#project-message"), "Your request has been submitted.");
     toast("Project request saved.");
     setTimeout(() => closeDialog(requestDialog), 900);
