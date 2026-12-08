@@ -27,23 +27,25 @@
     </nav>
     <div class="nav-actions">
       <button class="icon-button search-toggle" id="focus-search" aria-label="Focus service search" title="Search services">⌕</button>
-      <button class="more-button" id="more-button" aria-label="More options" aria-expanded="false" aria-controls="more-menu"><span></span><span></span><span></span></button>
-      <div class="more-menu" id="more-menu" hidden>
-        <div class="menu-kicker">EXPLORE PALINDROID</div>
-        <a href="#catalogue">Service catalogue <span>↗</span></a>
-        <button type="button" data-open="dashboard">My workspace <span>↗</span></button>
-        <button type="button" data-open="ai">AI project guide <span>✳</span></button>
-        <a href="#faq">Frequently asked questions <span>↗</span></a>
-        <a href="#about">About Palindroid <span>↗</span></a>
-        <a href="#contact">Contact <span>↗</span></a>
-        <div class="menu-foot">A CLEARER WAY TO BUILD ONLINE.</div>
-      </div>
       <button class="button button-quiet" id="auth-open">Sign in</button>
       <button class="button button-solid" id="request-open">Start a project <span>↗</span></button>
     </div>
-    <button class="mobile-menu" id="mobile-menu" aria-label="Open navigation">☰</button>
+    <button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
   </header>
 
+  <button class="more-button side-more-button" id="more-button" type="button" aria-label="Open Palindroid menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="side-drawer">⋮</button>
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="side-drawer" id="side-drawer" aria-label="More Palindroid options" aria-hidden="true">
+    <div class="drawer-heading"><div><div class="menu-kicker">EXPLORE PALINDROID</div><strong>More options</strong></div><button class="close-button" id="drawer-close" aria-label="Close side menu">×</button></div>
+    <a href="#catalogue">Service catalogue <span>↗</span></a>
+    <button type="button" data-open="dashboard">My workspace <span>↗</span></button>
+    <button type="button" data-open="ai">AI project guide <span>✳</span></button>
+    <a href="#plans">Website plans <span>↗</span></a>
+    <a href="#faq">Frequently asked questions <span>↗</span></a>
+    <a href="#about">About Palindroid <span>↗</span></a>
+    <a href="#contact">Contact <span>↗</span></a>
+    <div class="menu-foot">A CLEARER WAY TO BUILD ONLINE.</div>
+  </aside>
   <main id="top">
     <section class="hero wrap">
       <div class="hero-copy">
@@ -55,6 +57,7 @@
           <a class="button button-outline button-large" href="#catalogue">Explore services <span>↓</span></a>
         </div>
         <div class="hero-note"><span class="spark">✳</span> Thoughtful design. Useful technology. Real progress.</div>
+        <p class="connection-status" id="connection-status" role="status">Checking enquiry connection…</p>
       </div>
       <div class="hero-showcase">
         <div class="showcase-top"><span>PALINDROID / WORKSPACE</span><span class="live-indicator"><i></i> PROJECTS, MADE CLEAR</span></div>
@@ -141,17 +144,17 @@
         <div class="section-meta"><span>03 / PROJECT APPROACH</span><span class="meta-line"></span><span>FLEXIBLE BY DESIGN</span></div>
         <div class="section-title-row"><h2>Choose your<br><em>starting point.</em></h2><p>We scope each project around its pages, features, content, and timeline. Final pricing is shared after we understand what you need.</p></div>
         <div class="plan-grid">
-          <article class="plan-card"><span class="plan-index">01 / ESSENTIAL</span><h3>Launch</h3><p>For a new idea or a simple online presence.</p><ul><li>Focused page or small website</li><li>Mobile-friendly layout</li><li>Contact details or enquiry CTA</li></ul><button class="text-button plan-request" data-plan="Launch">Discuss this plan ↗</button></article>
-          <article class="plan-card plan-featured"><span class="plan-index">02 / GROWTH <b>POPULAR START</b></span><h3>Grow</h3><p>For businesses ready for a more complete website.</p><ul><li>Multiple custom pages</li><li>Service or product sections</li><li>Enquiry and conversion features</li></ul><button class="text-button plan-request" data-plan="Grow">Discuss this plan ↗</button></article>
-          <article class="plan-card"><span class="plan-index">03 / CUSTOM</span><h3>Build out</h3><p>For a specific workflow or a more advanced brief.</p><ul><li>Custom functionality</li><li>Database or account features</li><li>Scoped integrations</li></ul><button class="text-button plan-request" data-plan="Build out">Discuss this plan ↗</button></article>
+          <article class="plan-card"><span class="plan-index">01 / ESSENTIAL</span><h3>Basic <small>₹50</small></h3><p>For a small website with up to 3 pages.</p><ul><li>Up to 3 pages</li><li>Mobile-friendly layout</li><li>Contact details or enquiry CTA</li></ul><button class="text-button plan-request" type="button" data-plan="basic">Choose Basic ↗</button></article>
+          <article class="plan-card plan-featured"><span class="plan-index">02 / GROWTH <b>POPULAR START</b></span><h3>Standard <small>₹100</small></h3><p>For a complete website with 4–6 pages.</p><ul><li>4–6 pages</li><li>Service or product sections</li><li>Enquiry form</li></ul><button class="text-button plan-request" type="button" data-plan="standard">Choose Standard ↗</button></article>
+          <article class="plan-card"><span class="plan-index">03 / CUSTOM</span><h3>Premium <small>₹200</small></h3><p>For larger websites or advanced features.</p><ul><li>7+ pages or advanced features</li><li>Custom functionality</li><li>Integrations and database options</li></ul><button class="text-button plan-request" type="button" data-plan="premium">Choose Premium ↗</button></article>
         </div>
-        <p class="pricing-note">No made-up fixed prices. You receive a project-specific quote before work is agreed.</p>
+        <p class="pricing-note">Information-only page: ₹20 · Basic: ₹50 · Standard: ₹100 · Premium: ₹200. The enquiry form automatically selects a matching estimate from the requirements.</p>
       </div>
     </section>
 
     <section class="workspace-section" id="workspace">
       <div class="wrap workspace-inner">
-        <div><div class="section-meta"><span>04 / YOUR WORKSPACE</span></div><h2>Everything about<br>your project, <em>together.</em></h2><p>Sign in to submit a request and see the requests linked to your account. Project updates appear here when the studio updates their status.</p><button class="button button-solid" data-open="dashboard">Open my workspace <span>↗</span></button></div>
+        <div><div class="section-meta"><span>04 / YOUR WORKSPACE</span></div><h2>Everything about<br>your project, <em>together.</em></h2><p>Anyone can send an enquiry. Sign in is optional and lets you see enquiries linked to your account. Project updates appear here when the studio updates their status.</p><button class="button button-solid" data-open="dashboard">Open my workspace <span>↗</span></button></div>
         <div class="workspace-preview"><div class="preview-head"><span>MY PROJECTS</span><span>•••</span></div><div class="preview-row"><i class="preview-dot"></i><div><b>Website project</b><small>Project details stay in one place</small></div><span class="preview-status">RECEIVED</span></div><div class="preview-row"><i class="preview-dot pale"></i><div><b>Next steps</b><small>We'll update the status as work progresses</small></div><span class="preview-status">TRACKED</span></div><div class="preview-foot">PRIVATE TO YOUR ACCOUNT <span>↗</span></div></div>
       </div>
     </section>
@@ -168,8 +171,8 @@
       <div class="wrap section">
         <div class="section-meta"><span>06 / GOOD TO KNOW</span><span class="meta-line"></span><span>QUESTIONS, ANSWERED</span></div>
         <div class="faq-grid"><div><h2>A few things<br>you might <em>wonder.</em></h2><p>Still have a question? Send us a project enquiry and we'll take it from there.</p><a class="text-button" href="#contact">Get in touch ↗</a></div><div class="faq-list">
-          <details><summary>What happens after I submit a project request?<span>+</span></summary><p>Your request is saved to your account. The studio can review the details and contact you to discuss the next steps and a project-specific quote.</p></details>
-          <details><summary>Do you offer fixed prices?<span>+</span></summary><p>Projects vary by pages, features, content, and integrations. We discuss the scope first and share a quote before any work is agreed.</p></details>
+          <details><summary>What happens after I submit a project request?<span>+</span></summary><p>Your enquiry is saved securely. You can submit without signing in, and the studio can contact you using the email you provide.</p></details>
+          <details><summary>Do you offer fixed prices?<span>+</span></summary><p>The enquiry form estimates ₹20 for an information-only page, ₹50 for Basic, ₹100 for Standard, and ₹200 for Premium based on the pages and features selected.</p></details>
           <details><summary>Can I check my project later?<span>+</span></summary><p>Yes. Sign in with the same email address and open My Workspace to see the requests linked to your account.</p></details>
           <details><summary>Can I ask the AI guide for website ideas?<span>+</span></summary><p>Yes. The guide can help you organise a brief and think through pages or features. Its suggestions are starting points, not a final quote or a substitute for a project discussion.</p></details>
         </div></div>
@@ -186,16 +189,18 @@
   <dialog class="modal" id="auth-dialog">
     <form method="dialog" class="modal-close-row"><button class="close-button" aria-label="Close dialog">×</button></form>
     <div class="modal-content">
-      <div class="modal-eyebrow">PALINDROID / ACCOUNT</div><h2 id="auth-title">Welcome <em>back.</em></h2><p class="modal-lede" id="auth-description">Sign in to manage your project requests.</p>
+      <div class="modal-eyebrow">PALINDROID / ACCOUNT</div><h2 id="auth-title">Welcome <em>back.</em></h2><p class="modal-lede" id="auth-description">Sign in to manage your project requests. You can send an enquiry without an account.</p>
       <div class="auth-switch"><button class="selected" type="button" data-auth-mode="signin">Sign in</button><button type="button" data-auth-mode="signup">Create account</button></div>
       <form id="auth-form" class="stack-form">
         <label id="name-label" hidden>Your name<input id="auth-name" type="text" autocomplete="name" placeholder="Your name"></label>
         <label>Email address<input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
         <label>Password<input id="auth-password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required></label>
         <button class="button button-solid full-button" type="submit" id="auth-submit">Sign in <span>↗</span></button>
+        <button class="text-button auth-extra" type="button" id="forgot-password">Forgot password?</button>
+        <button class="button button-outline full-button google-button" type="button" id="google-signin">Continue with Google</button>
         <p class="form-message" id="auth-message" role="status"></p>
       </form>
-      <p class="modal-small">Your account is managed securely by Supabase when connected.</p>
+      <p class="modal-small">Enquiries do not require an account. Google sign-in works after Google is enabled in Supabase Authentication.</p>
     </div>
   </dialog>
 
@@ -203,12 +208,24 @@
   <dialog class="modal wide-modal" id="request-dialog">
     <form method="dialog" class="modal-close-row"><button class="close-button" aria-label="Close dialog">×</button></form>
     <div class="modal-content">
-      <div class="modal-eyebrow">PALINDROID / NEW REQUEST</div><h2>Tell us what you're <em>building.</em></h2><p class="modal-lede">A few details help us understand your idea. You can add more context later.</p>
+      <div class="modal-eyebrow">PALINDROID / NEW REQUEST</div><h2>Tell us what you're <em>building.</em></h2><p class="modal-lede">Send your enquiry as a guest or sign in if you want a personal workspace. Your estimate updates automatically. No payment is taken by this form.</p>
       <form id="project-form" class="stack-form">
-        <div class="two-fields"><label>Project name<input name="project_name" required maxlength="90" placeholder="e.g. My new online store"></label><label>Service<select name="service_type" id="request-service" required><option value="">Choose a service</option><option>Business website</option><option>Online store</option><option>Portfolio website</option><option>Landing page</option><option>Custom project</option></select></label></div>
-        <div class="two-fields"><label>Estimated budget<select name="budget"><option value="Not sure yet">Not sure yet</option><option>Under ₹10,000</option><option>₹10,000–₹25,000</option><option>₹25,000–₹50,000</option><option>₹50,000+</option></select></label><label>Preferred timeline<select name="timeline"><option>Flexible</option><option>Within 2–4 weeks</option><option>Within 1–2 months</option><option>More than 2 months</option></select></label></div>
-        <label>Tell us about the project<textarea name="details" rows="4" maxlength="3000" placeholder="What does your business do? Who is the website for? What should visitors be able to do?" required></textarea></label>
-        <button class="button button-solid full-button" type="submit">Submit project request <span>↗</span></button>
+        <div class="two-fields"><label>Project name<input name="project_name" required minlength="2" maxlength="90" placeholder="e.g. My new online store"></label><label>Service<select name="service_type" id="request-service" required><option value="">Choose a service</option><option>Information-only website</option><option>Business website</option><option>Online store</option><option>Portfolio website</option><option>Landing page</option><option>Custom project</option></select></label></div>
+        <div class="two-fields"><label>Your email<input id="project-email" name="contact_email" type="email" autocomplete="email" required placeholder="you@example.com"></label><label>Phone / WhatsApp (optional)<input name="contact_phone" type="tel" autocomplete="tel" placeholder="Your contact number"></label></div>
+        <div class="two-fields"><label>How many pages?<select id="page-count" name="page_count"><option value="1">1 page</option><option value="2-3" selected>2–3 pages</option><option value="4-6">4–6 pages</option><option value="7+">7 or more pages</option></select></label><label>Preferred timeline<select name="timeline"><option>Flexible</option><option>Within 2–4 weeks</option><option>Within 1–2 months</option><option>More than 2 months</option></select></label></div>
+        <fieldset class="feature-options"><legend>Extra features (may move the estimate to Premium)</legend>
+          <label><input type="checkbox" name="features" value="Online store"> Online store / products</label>
+          <label><input type="checkbox" name="features" value="User accounts"> User accounts / sign-in</label>
+          <label><input type="checkbox" name="features" value="Booking system"> Booking system</label>
+          <label><input type="checkbox" name="features" value="Online payments"> Online payments</label>
+          <label><input type="checkbox" name="features" value="Database or integrations"> Database / integrations</label>
+        </fieldset>
+        <div class="price-estimate" aria-live="polite"><span>YOUR AUTOMATIC ESTIMATE</span><strong id="estimate-price">₹50</strong><small id="estimate-plan">Basic website · up to 3 pages</small></div>
+        <label>Project details<textarea name="details" rows="4" minlength="5" maxlength="3000" placeholder="What is the website about? What information or features do you need?" required></textarea></label>
+        <label>Payment receipt (optional)<input type="file" id="receipt-file" name="receipt" accept="image/png,image/jpeg,image/webp,application/pdf"><small class="field-hint">Optional: attach a JPG, PNG, WEBP or PDF receipt (maximum 5 MB). The estimate is not a payment; payment must be arranged separately.</small></label>
+        <input type="hidden" id="estimate-plan-value" name="plan_name" value="Basic">
+        <input type="hidden" id="estimate-price-value" name="quoted_price" value="50">
+        <button class="button button-solid full-button" type="submit">Send enquiry <span>↗</span></button>
         <p class="form-message" id="project-message" role="status"></p>
       </form>
     </div>
