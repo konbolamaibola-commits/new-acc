@@ -224,8 +224,8 @@ function openNamed(name) {
     if (!currentUser) { openAuth("signin"); setMessage($("#auth-message"), "Sign in to view your private workspace. Guest enquiries do not require an account."); return; }
     openDialog(dashboardDialog); loadProjects();
   } else if (name === "ai") {
-    if (!currentUser) { openAuth("signin"); setMessage($("#auth-message"), "Sign in to use the AI project guide."); return; }
     openDialog(aiDialog);
+    window.setTimeout(() => $("#chat-input")?.focus(), 80);
   }
 }
 $$('[data-open]').forEach(button => button.addEventListener("click", () => openNamed(button.dataset.open)));
@@ -396,35 +396,84 @@ $("#project-form").addEventListener("submit", async event => {
   } finally { submit.disabled = false; }
 });
 
-// AI guide remains optional and account-only. It reports missing Edge Function setup clearly.
+// Public Palindroid Assist. Guests can chat without creating an account.
+// Conversation history stays in this browser tab and is sent to the Edge Function per turn.
+let chatHistory = [];
+let chatBusy = false;
 function addChatMessage(messageText, role) {
   const message = document.createElement("div");
   message.className = `chat-bubble ${role === "user" ? "user-bubble" : "assistant-bubble"}`;
   message.textContent = messageText;
+  message.dataset.role = role;
   $("#chat-window").append(message);
   $("#chat-window").scrollTop = $("#chat-window").scrollHeight;
+  return message;
 }
-$("#chat-form").addEventListener("submit", async event => {
-  event.preventDefault();
-  if (!currentUser) { openAuth("signin"); setMessage($("#auth-message"), "Sign in to use the AI project guide."); return; }
-  const form = event.currentTarget;
+function resetAIChat() {
+  chatHistory = [];
+  const windowEl = $("#chat-window");
+  windowEl.replaceChildren();
+  addChatMessage("Hi! I'm Palindroid Assist. Tell me what you want to build, and I'll help you turn it into a clear website plan—pages, features, content and a starting budget. You can chat as a guest; no sign-in is needed.", "assistant");
+  setMessage($("#chat-message"), "");
+}
+async function sendAIMessage(text) {
+  const message = String(text || "").trim();
+  if (!message || chatBusy) return;
+  if (message.length > 1200) {
+    setMessage($("#chat-message"), "Please keep each message under 1,200 characters.", true);
+    return;
+  }
+  chatBusy = true;
+  const send = $("#chat-form button[type='submit']");
   const input = $("#chat-input");
-  const message = input.value.trim();
-  if (!message) return;
-  const send = form.querySelector("button");
-  addChatMessage(message, "user"); input.value = ""; send.disabled = true;
-  setMessage($("#chat-message"), "Palindroid Assist is thinking…");
+  if (send) send.disabled = true;
+  if (input) input.disabled = true;
+  addChatMessage(message, "user");
+  chatHistory.push({ role: "user", content: message });
+  if (input) input.value = "";
+  const thinking = addChatMessage("Thinking…", "assistant");
+  thinking.classList.add("thinking-bubble");
+  setMessage($("#chat-message"), "Connecting to Palindroid Assist…");
   try {
     const client = await getSupabase();
-    const { data, error } = await client.functions.invoke("ai-assistant", { body: { message } });
+    const { data, error } = await client.functions.invoke("ai-assistant", {
+      body: { messages: chatHistory.slice(-12) }
+    });
     if (error) throw error;
-    if (!data?.reply) throw new Error("The AI function returned no reply. Deploy the ai-assistant Supabase Edge Function to enable this feature.");
-    addChatMessage(data.reply, "assistant"); setMessage($("#chat-message"), "");
+    if (!data?.reply || typeof data.reply !== "string") {
+      throw new Error("The AI service returned an empty reply. Check the ai-assistant Edge Function deployment.");
+    }
+    thinking.remove();
+    chatHistory.push({ role: "assistant", content: data.reply });
+    chatHistory = chatHistory.slice(-12);
+    addChatMessage(data.reply, "assistant");
+    setMessage($("#chat-message"), "Palindroid Assist · Guest chat");
   } catch (error) {
-    setMessage($("#chat-message"), error.message || "AI request failed.", true);
-    addChatMessage("The AI guide is not connected yet. You can still browse services and send enquiries.", "assistant");
-  } finally { send.disabled = false; }
+    thinking.remove();
+    const messageText = error?.message || "AI request failed.";
+    setMessage($("#chat-message"), messageText, true);
+    addChatMessage(
+      messageText.includes("publishable key") || messageText.includes("Supabase is not connected")
+        ? "To switch me on, add your Supabase publishable key in config.js, add OPENAI_API_KEY to Supabase Edge Function Secrets, then deploy supabase/functions/ai-assistant. The setup guide in this package shows each step."
+        : "I couldn't reach the AI service just now. Please try again in a moment. If it keeps happening, check that the ai-assistant function is deployed and OPENAI_API_KEY is set in Supabase Edge Function Secrets.",
+      "assistant"
+    );
+  } finally {
+    chatBusy = false;
+    if (send) send.disabled = false;
+    if (input) { input.disabled = false; input.focus(); }
+  }
+}
+$("#chat-form").addEventListener("submit", event => {
+  event.preventDefault();
+  sendAIMessage($("#chat-input").value);
 });
+$$("[data-ai-prompt]").forEach(button => button.addEventListener("click", () => {
+  sendAIMessage(button.dataset.aiPrompt || button.textContent);
+}));
+$("#chat-clear").addEventListener("click", resetAIChat);
+$("#ai-launcher").addEventListener("click", () => openNamed("ai"));
+resetAIChat();
 
 // Load session without blocking or breaking the public site UI.
 const status = $("#connection-status");

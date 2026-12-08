@@ -39,3 +39,23 @@
 @media(max-width:680px){.side-more-button{top:auto;bottom:28%;right:0;width:40px;height:54px;font-size:32px}.connection-status{max-width:340px}}
 
 body.drawer-open{overflow:hidden}
+
+/* Palindroid Assist — global launcher and guest chat interface */
+.ai-launcher{position:fixed;right:24px;bottom:22px;z-index:72;display:flex;align-items:center;gap:10px;padding:13px 17px;border:1px solid rgba(184,255,104,.65);border-radius:999px;background:#b8ff68;color:#0b1509;font-size:11px;font-weight:800;box-shadow:0 12px 38px #0009;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.ai-launcher:hover,.ai-launcher:focus-visible{transform:translateY(-3px);box-shadow:0 16px 44px #b8ff6830;outline:2px solid var(--green);outline-offset:3px}
+.ai-launcher>span:first-child{font-size:17px;line-height:1}
+.ai-dialog-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ai-dialog-heading h2{margin-top:14px}
+.ai-prompt-list{display:flex;gap:7px;flex-wrap:wrap;margin:-5px 0 13px}
+.ai-prompt-list button{border:1px solid #344b35;background:#101a12;color:#cdd9cc;padding:8px 10px;border-radius:4px;font-size:9px;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.ai-prompt-list button:hover,.ai-prompt-list button:focus-visible{border-color:var(--green);color:var(--green);background:#17261a;outline:none}
+.ai-modal .chat-window{height:min(42vh,390px);min-height:245px;scroll-behavior:smooth;border-radius:5px}
+.ai-modal .chat-bubble{font-size:11px;border-radius:5px;overflow-wrap:anywhere}
+.ai-modal .assistant-bubble{white-space:pre-wrap}
+.ai-modal .user-bubble{font-weight:700}
+.ai-modal .thinking-bubble{color:#b8ff68;animation:aiPulse 1.25s ease-in-out infinite}
+.ai-modal .chat-form input:disabled{opacity:.65}
+.ai-modal .chat-form button:disabled{opacity:.55;cursor:wait;transform:none}
+#chat-message{margin-top:7px}
+@keyframes aiPulse{50%{opacity:.48}}
+@media(max-width:680px){.ai-launcher{right:14px;bottom:14px;padding:12px 14px;font-size:10px}.ai-modal{width:calc(100% - 16px);max-height:94dvh}.ai-modal .modal-content{padding:5px 15px 20px}.ai-modal .chat-window{height:38dvh;min-height:220px}.ai-prompt-list{gap:5px}.ai-prompt-list button{font-size:8px;padding:7px 8px}.ai-dialog-heading .text-button{font-size:9px;white-space:nowrap}}

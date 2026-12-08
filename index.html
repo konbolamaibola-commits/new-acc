@@ -162,7 +162,7 @@
     <section class="ai-section section wrap" id="ai-section">
       <div class="section-meta"><span>05 / AI PROJECT GUIDE</span><span class="meta-line"></span><span>START WITH A BETTER BRIEF</span></div>
       <div class="ai-grid">
-        <div><div class="ai-badge"><span>✳</span> PALINDROID ASSIST</div><h2>Not sure where<br>to <em>start?</em></h2><p>Describe your idea in everyday language. The project guide can help you organise your thoughts, identify useful pages, and prepare a clearer brief.</p><button class="button button-solid" data-open="ai">Open AI project guide <span>↗</span></button><small class="ai-note">AI replies require a connected Supabase project and a server-side API key.</small></div>
+        <div><div class="ai-badge"><span>✳</span> PALINDROID ASSIST</div><h2>Not sure where<br>to <em>start?</em></h2><p>Describe your idea in everyday language. The project guide can help you organise your thoughts, identify useful pages, and prepare a clearer brief.</p><button class="button button-solid" data-open="ai">Open AI project guide <span>↗</span></button><small class="ai-note">Guest chat · no account needed · secure AI connection hosted on Supabase.</small></div>
         <div class="ai-demo"><div class="ai-demo-top"><span class="ai-avatar">✳</span><div><b>Palindroid Assist</b><small>PROJECT PLANNING COMPANION</small></div><span class="ai-online"><i></i> READY</span></div><div class="demo-message">I want to start a small online store for handmade products.</div><div class="demo-reply">Great starting point. Let's shape the idea around three things: what you sell, who you sell to, and what customers need to do on the site.<br><br><span>01 — PRODUCT CATALOGUE &nbsp; 02 — PRODUCT DETAILS &nbsp; 03 — EASY ENQUIRY OR CHECKOUT</span></div><div class="demo-input">Ask about your website idea... <b>↗</b></div></div>
       </div>
     </section>
@@ -247,14 +247,17 @@
   <dialog class="modal ai-modal" id="ai-dialog">
     <form method="dialog" class="modal-close-row"><button class="close-button" aria-label="Close dialog">×</button></form>
     <div class="modal-content">
-      <div class="modal-eyebrow">✳ PALINDROID ASSIST / AI PROJECT GUIDE</div><h2>Let's shape your <em>idea.</em></h2><p class="modal-lede">Ask for help with website pages, features, content, or your project brief.</p>
-      <div class="chat-window" id="chat-window"><div class="chat-bubble assistant-bubble">Hi! Tell me what you're planning to build. I'll help you organise the idea into a clearer website brief.</div></div>
-      <form id="chat-form" class="chat-form"><input id="chat-input" autocomplete="off" maxlength="1200" placeholder="Describe your website idea..." required><button class="button button-solid" type="submit" aria-label="Send message">Send ↗</button></form>
-      <p class="modal-small">AI suggestions may need review. Do not enter passwords, private account details, or sensitive information.</p>
+      <div class="ai-dialog-heading"><div><div class="modal-eyebrow">✳ PALINDROID ASSIST / AI PROJECT GUIDE</div><h2>Let's shape your <em>idea.</em></h2></div><button class="text-button" id="chat-clear" type="button">New chat ↻</button></div>
+      <p class="modal-lede">Your website planning companion. Ask about pages, design, features, content, costs or your project brief. No sign-in required.</p>
+      <div class="ai-prompt-list" aria-label="Suggested questions"><button type="button" data-ai-prompt="I have a business idea but don't know what pages my website needs.">Plan my pages</button><button type="button" data-ai-prompt="Help me choose the right website features for my budget.">Choose features</button><button type="button" data-ai-prompt="Help me write a clear website brief that I can send to Palindroid.">Write my project brief</button></div>
+      <div class="chat-window" id="chat-window" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <form id="chat-form" class="chat-form"><input id="chat-input" autocomplete="off" maxlength="1200" placeholder="Tell me what you want to build..." aria-label="Message Palindroid Assist" required><button class="button button-solid" type="submit" aria-label="Send message">Send ↗</button></form>
+      <p class="modal-small">Guest chat · Not saved to your Palindroid account. Messages are sent to the AI provider to generate replies. Never enter passwords, card details or secret keys. AI suggestions are not a final quote.</p>
       <p class="form-message" id="chat-message" role="status"></p>
     </div>
   </dialog>
 
+  <button class="ai-launcher" id="ai-launcher" type="button" aria-label="Chat with Palindroid Assist"><span>✳</span><span>Ask Palindroid AI</span></button>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
