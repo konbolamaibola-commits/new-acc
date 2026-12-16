@@ -1,8 +1,9 @@
+
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 
-// --------------------------------------------------
-// PALINDROID APP.JS
-// --------------------------------------------------
+// ==================================================
+// PALINDROID — MAIN APPLICATION
+// ==================================================
 
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => [...document.querySelectorAll(selector)];
@@ -19,21 +20,28 @@ const configured =
   !SUPABASE_PUBLISHABLE_KEY.includes("YOUR_SUPABASE_PUBLISHABLE_KEY") &&
   SUPABASE_PUBLISHABLE_KEY.length > 10;
 
-// Load Supabase safely so a connection error does not stop other buttons.
+// ==================================================
+// SUPABASE CONNECTION
+// ==================================================
+
 if (configured) {
   try {
     const { createClient } = await import(
       "https://esm.sh/@supabase/supabase-js@2"
     );
-    supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    supabase = createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
+    );
   } catch (error) {
-    console.error("Supabase could not load:", error);
+    console.error("Supabase loading error:", error);
   }
 }
 
-// --------------------------------------------------
-// DIALOGS
-// --------------------------------------------------
+// ==================================================
+// DIALOGS AND HELPERS
+// ==================================================
 
 const authDialog = $("#auth-dialog");
 const requestDialog = $("#request-dialog");
@@ -49,23 +57,24 @@ function closeDialog(dialog) {
 }
 
 function toast(message) {
-  const el = $("#toast");
-  if (!el) return;
+  const element = $("#toast");
+  if (!element) return;
 
-  el.textContent = message;
-  el.classList.add("show");
+  element.textContent = message;
+  element.classList.add("show");
 
   clearTimeout(toastTimer);
+
   toastTimer = setTimeout(() => {
-    el.classList.remove("show");
+    element.classList.remove("show");
   }, 3000);
 }
 
-function setMessage(el, message, isError = false) {
-  if (!el) return;
+function setMessage(element, message, isError = false) {
+  if (!element) return;
 
-  el.textContent = message;
-  el.classList.toggle("error", isError);
+  element.textContent = message;
+  element.classList.toggle("error", isError);
 }
 
 function needSupabase() {
@@ -77,9 +86,19 @@ function needSupabase() {
   return true;
 }
 
-// --------------------------------------------------
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+// ==================================================
 // AUTHENTICATION
-// --------------------------------------------------
+// ==================================================
 
 function setAuthMode(mode = "signin") {
   authMode = mode;
@@ -135,6 +154,55 @@ function openAuth(mode = "signin") {
   openDialog(authDialog);
 }
 
+// ==================================================
+// GOOGLE SIGN-IN
+// ==================================================
+
+async function signInWithGoogle() {
+  if (!needSupabase()) return;
+
+  const button = $("#google-signin");
+
+  if (button) button.disabled = true;
+
+  setMessage(
+    $("#auth-message"),
+    "Connecting to Google…"
+  );
+
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin
+      }
+    });
+
+    if (error) throw error;
+
+    // Supabase redirects the browser to Google.
+  } catch (error) {
+    console.error("Google sign-in error:", error);
+
+    setMessage(
+      $("#auth-message"),
+      error.message || "Google sign-in could not start.",
+      true
+    );
+
+    if (button) button.disabled = false;
+  }
+}
+
+$("#google-signin")?.addEventListener(
+  "click",
+  signInWithGoogle
+);
+
+// ==================================================
+// USER SESSION AND ACCOUNT BUTTON
+// ==================================================
+
 function updateAuthUI() {
   const button = $("#auth-open");
   if (!button) return;
@@ -142,6 +210,7 @@ function updateAuthUI() {
   if (currentUser) {
     const first = (
       currentUser.user_metadata?.full_name ||
+      currentUser.user_metadata?.name ||
       currentUser.email ||
       "Account"
     ).split(" ")[0];
@@ -172,6 +241,10 @@ async function refreshSession() {
     updateAuthUI();
   }
 }
+
+// ==================================================
+// CUSTOMER DASHBOARD
+// ==================================================
 
 async function loadProjects() {
   const list = $("#project-list");
@@ -204,39 +277,40 @@ async function loadProjects() {
       return;
     }
 
-    list.innerHTML = data
-      .map((project) => {
-        const date = new Date(
-          project.created_at
-        ).toLocaleDateString(undefined, {
-          day: "numeric",
-          month: "short",
-          year: "numeric"
-        });
+    list.innerHTML = data.map((project) => {
+      const date = new Date(
+        project.created_at
+      ).toLocaleDateString(undefined, {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
 
-        return `
-          <article class="project-row">
-            <div>
-              <h3>${escapeHtml(project.project_name)}</h3>
-              <p>${escapeHtml(project.service_type)} · ${date}</p>
-              <time>
-                ${escapeHtml(project.budget || "Budget not set")}
-                ·
-                ${escapeHtml(project.timeline || "Flexible")}
-              </time>
-            </div>
-            <span class="project-status">
-              ${escapeHtml(
-                (project.status || "received")
-                  .replaceAll("_", " ")
-                  .toUpperCase()
-              )}
-            </span>
-          </article>
-        `;
-      })
-      .join("");
+      return `
+        <article class="project-row">
+          <div>
+            <h3>${escapeHtml(project.project_name)}</h3>
+            <p>${escapeHtml(project.service_type)} · ${date}</p>
+            <time>
+              ${escapeHtml(project.budget || "Budget not set")}
+              ·
+              ${escapeHtml(project.timeline || "Flexible")}
+            </time>
+          </div>
+          <span class="project-status">
+            ${escapeHtml(
+              (project.status || "received")
+                .replaceAll("_", " ")
+                .toUpperCase()
+            )}
+          </span>
+        </article>
+      `;
+    }).join("");
+
   } catch (error) {
+    console.error("Project loading error:", error);
+
     list.innerHTML = `
       <div class="empty-projects">
         Could not load requests.
@@ -246,23 +320,19 @@ async function loadProjects() {
   }
 }
 
-function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
+// ==================================================
+// PROJECT REQUESTS
+// ==================================================
 
 function openRequest(service = "") {
   if (!currentUser) {
     openAuth("signin");
+
     setMessage(
       $("#auth-message"),
       "Sign in first, then submit your project request."
     );
+
     return;
   }
 
@@ -276,9 +346,9 @@ function openRequest(service = "") {
   openDialog(requestDialog);
 }
 
-// --------------------------------------------------
+// ==================================================
 // NAVIGATION AND MENUS
-// --------------------------------------------------
+// ==================================================
 
 const moreButton = $("#more-button");
 const moreMenu = $("#more-menu");
@@ -288,7 +358,11 @@ if (moreButton && moreMenu) {
     const isOpen = moreMenu.hidden;
 
     moreMenu.hidden = !isOpen;
-    moreButton.setAttribute("aria-expanded", String(isOpen));
+
+    moreButton.setAttribute(
+      "aria-expanded",
+      String(isOpen)
+    );
   });
 
   document.addEventListener("click", (event) => {
@@ -377,15 +451,16 @@ $$(".plan-request").forEach((button) => {
       if (textarea) {
         textarea.value =
           `I'm interested in the ${plan} project approach. Please help me understand the scope and quote.\n\n`;
+
         textarea.focus();
       }
     }
   });
 });
 
-// --------------------------------------------------
+// ==================================================
 // MOBILE MENU
-// --------------------------------------------------
+// ==================================================
 
 $("#mobile-menu")?.addEventListener("click", () => {
   const nav = $(".primary-nav");
@@ -412,9 +487,9 @@ $$(".primary-nav a").forEach((link) => {
   });
 });
 
-// --------------------------------------------------
-// CATALOGUE SEARCH AND FILTERS
-// --------------------------------------------------
+// ==================================================
+// SERVICE SEARCH AND FILTERS
+// ==================================================
 
 let activeFilter = "all";
 
@@ -448,7 +523,10 @@ function filterServices() {
   if (empty) empty.hidden = visible > 0;
 }
 
-$("#service-search")?.addEventListener("input", filterServices);
+$("#service-search")?.addEventListener(
+  "input",
+  filterServices
+);
 
 $$(".filter-chip").forEach((button) => {
   button.addEventListener("click", () => {
@@ -482,9 +560,9 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// --------------------------------------------------
-// SIGN UP AND SIGN IN
-// --------------------------------------------------
+// ==================================================
+// EMAIL SIGN UP AND SIGN IN
+// ==================================================
 
 $("#auth-form")?.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -558,9 +636,9 @@ $("#auth-form")?.addEventListener("submit", async (event) => {
   }
 });
 
-// --------------------------------------------------
+// ==================================================
 // SIGN OUT
-// --------------------------------------------------
+// ==================================================
 
 $("#signout-button")?.addEventListener("click", async () => {
   if (!needSupabase()) return;
@@ -580,15 +658,14 @@ $("#signout-button")?.addEventListener("click", async () => {
   }
 });
 
-// --------------------------------------------------
-// PROJECT REQUEST FORM
-// --------------------------------------------------
+// ==================================================
+// PROJECT REQUEST FORM SUBMISSION
+// ==================================================
 
 $("#project-form")?.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  // Save the form BEFORE any await.
-  // event.currentTarget can become null after an await.
+  // Save the form before awaiting anything.
   const form = event.currentTarget;
 
   if (!form) {
@@ -618,6 +695,7 @@ $("#project-form")?.addEventListener("submit", async (event) => {
 
   const payload = {
     user_id: currentUser.id,
+
     project_name: String(
       formData.get("project_name") || ""
     ).trim(),
@@ -634,7 +712,6 @@ $("#project-form")?.addEventListener("submit", async (event) => {
       formData.get("timeline") || "Flexible"
     ),
 
-    // Database requires 5–3000 characters.
     details: (
       detailsText || "No additional details provided."
     ).slice(0, 3000)
@@ -658,7 +735,6 @@ $("#project-form")?.addEventListener("submit", async (event) => {
 
     if (error) throw error;
 
-    // Use the saved form variable, not event.currentTarget.
     form.reset();
 
     setMessage(
@@ -683,13 +759,12 @@ $("#project-form")?.addEventListener("submit", async (event) => {
   }
 });
 
-// --------------------------------------------------
-// PALINDROID AI CHAT
-// --------------------------------------------------
+// ==================================================
+// PALINDROID AI ASSISTANT
+// ==================================================
 
 function addChatMessage(messageText, role) {
   const chatWindow = $("#chat-window");
-
   if (!chatWindow) return;
 
   const message = document.createElement("div");
@@ -725,9 +800,7 @@ $("#chat-form")?.addEventListener("submit", async (event) => {
 
   if (!message) return;
 
-  // Guests can use the AI assistant.
   addChatMessage(message, "user");
-
   input.value = "";
 
   const send = form.querySelector("button");
@@ -763,6 +836,8 @@ $("#chat-form")?.addEventListener("submit", async (event) => {
     setMessage($("#chat-message"), "");
 
   } catch (error) {
+    console.error("AI assistant error:", error);
+
     addChatMessage(
       "I couldn't connect just now. Please try again.",
       "assistant"
@@ -773,15 +848,14 @@ $("#chat-form")?.addEventListener("submit", async (event) => {
       error.message || "AI request failed.",
       true
     );
-
   } finally {
     if (send) send.disabled = false;
   }
 });
 
-// --------------------------------------------------
+// ==================================================
 // RESTORE LOGIN SESSION
-// --------------------------------------------------
+// ==================================================
 
 if (supabase) {
   refreshSession();
@@ -800,9 +874,9 @@ if (supabase) {
   );
 }
 
-// --------------------------------------------------
+// ==================================================
 // FOOTER YEAR
-// --------------------------------------------------
+// ==================================================
 
 const year = $("#year");
 
