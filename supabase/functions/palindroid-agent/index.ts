@@ -10,7 +10,7 @@ const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
 const SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
 const OPENAI_API_KEY = Deno.env.get("OPENAI_API_KEY")!;
 const OPENAI_MODEL = Deno.env.get("OPENAI_MODEL") || "gpt-4.1-mini";
-const OWNER_EMAIL = (Deno.env.get("PALINDROID_OWNER_EMAIL") || "").trim().toLowerCase();
+const OWNER_USER_ID = "e03eaa4c-7cf7-4029-9109-49a9d81fb65e";
 const db = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
   auth: { persistSession: false, autoRefreshToken: false },
 });
@@ -64,7 +64,7 @@ async function identifyUser(request: Request): Promise<User> {
 }
 
 function isOwner(user: User) {
-  return !!user?.email && !!OWNER_EMAIL && user.email.toLowerCase() === OWNER_EMAIL;
+  return !!user?.id && user.id === OWNER_USER_ID;
 }
 
 function cleanProject(input: Record<string, unknown>) {
