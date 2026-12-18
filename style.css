@@ -74,3 +74,52 @@
     font-size: 11px;
   }
 }
+
+/* Palindroid: rounded buttons and larger text */
+.button,
+.nav-ai-button,
+.google-signin-button,
+.filter-chip,
+.icon-button,
+.more-button,
+.mobile-menu {
+  border-radius: 12px;
+}
+
+.button-large {
+  border-radius: 14px;
+}
+
+body {
+  font-size: 16px;
+}
+
+.button {
+  font-size: 14px;
+}
+
+.primary-nav a {
+  font-size: 13px;
+}
+
+.hero-lede {
+  font-size: 17px;
+}
+
+.service-card h3 {
+  font-size: 22px;
+}
+
+.service-card p,
+.steps p,
+.plan-card li,
+.faq-list details p {
+  font-size: 13px;
+}
+
+.search-box input,
+.stack-form input,
+.stack-form select,
+.stack-form textarea {
+  font-size: 14px;
+}
