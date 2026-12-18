@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07110a">
+  <meta name="description" content="Palindroid Assist — a focused place to plan your website with practical AI guidance.">
+  <title>Palindroid Assist — Let's shape your idea</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assist.css?v=1">
+  <script type="module" src="agent.js?v=2"></script>
+  <script defer src="assist-ui.js?v=1"></script>
+</head>
+<body class="assist-body">
+  <div class="assist-shell">
+    <aside class="assist-sidebar" aria-label="Assistant navigation">
+      <a class="brand assist-brand" href="./#top" aria-label="Palindroid home">
+        <span class="brand-icon"><i></i><i></i><i></i><i></i></span>
+        <span>pali<span>ndroid</span><sup>®</sup></span>
+      </a>
+      <div class="assist-sidebar-rule"></div>
+      <button class="assist-new-chat" id="new-conversation" type="button"><span aria-hidden="true">＋</span> New conversation</button>
+      <div class="assist-side-label">YOUR ASSISTANT</div>
+      <div class="assist-side-current"><span class="assist-current-dot"></span><span>Website project planning</span></div>
+      <div class="assist-sidebar-spacer"></div>
+      <div class="assist-sidebar-note">
+        <span class="assist-sidebar-mark">P.</span>
+        <div><strong>Palindroid Assist</strong><small>Thoughtful guidance, one step at a time.</small></div>
+      </div>
+      <a class="assist-back-link" href="./#top">← Back to website</a>
+    </aside>
+
+    <main class="assist-main">
+      <header class="assist-mobile-header">
+        <a class="assist-mobile-back" href="./#top" aria-label="Back to Palindroid website">←</a>
+        <a class="brand assist-mobile-brand" href="./#top">
+          <span class="brand-icon"><i></i><i></i><i></i><i></i></span>
+          <span>pali<span>ndroid</span><sup>®</sup></span>
+        </a>
+        <button class="assist-mobile-new" id="new-conversation-mobile" type="button" aria-label="Start a new conversation">＋</button>
+      </header>
+
+      <div class="assist-topbar">
+        <div class="assist-topbar-kicker"><span class="assist-status-dot"></span> PALINDROID / ASSIST</div>
+        <a class="assist-back-button" href="./#top">Back to website <span aria-hidden="true">↗</span></a>
+      </div>
+
+      <section class="assist-main-inner" aria-labelledby="assist-title">
+        <div class="assist-intro">
+          <div class="assist-eyebrow">YOUR WEBSITE, WITH A CLEARER START</div>
+          <h1 id="assist-title">Let's shape your <em>idea.</em></h1>
+          <p>A focused space to plan your website. Ask anything, share what you're imagining, and we'll work through it together.</p>
+        </div>
+
+        <div class="assist-chat-panel">
+          <div class="assist-chat-heading">
+            <div class="assist-avatar" aria-hidden="true">P</div>
+            <div><strong>Palindroid Assist</strong><span>PROJECT PLANNING COMPANION</span></div>
+            <div class="assist-online"><i></i> READY</div>
+          </div>
+
+          <div class="chat-window assist-chat-window" id="chat-window" aria-live="polite">
+            <div class="chat-bubble assistant-bubble assist-welcome-message">Welcome to Palindroid. What kind of website would you like to build? Share your idea in your own words. I'll help you turn it into a clear, practical plan.</div>
+
+            <div class="assist-suggestions" id="assist-suggestions">
+              <div class="assist-suggestions-label">NOT SURE WHERE TO START?</div>
+              <button class="assist-suggestion" type="button" data-prompt="I need a business website to explain my services and help customers contact me.">
+                <span><strong>A business website</strong><small>Showcase services and attract customers.</small></span><b aria-hidden="true">↗</b>
+              </button>
+              <button class="assist-suggestion" type="button" data-prompt="I want to build an online store to sell products. Help me plan the pages and features.">
+                <span><strong>An online store</strong><small>Present products and make ordering simple.</small></span><b aria-hidden="true">↗</b>
+              </button>
+              <button class="assist-suggestion" type="button" data-prompt="I want a portfolio website to show my work and experience. Help me plan it.">
+                <span><strong>A portfolio</strong><small>Present your work with confidence.</small></span><b aria-hidden="true">↗</b>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="assist-composer-dock">
+        <form id="chat-form" class="chat-form assist-chat-form">
+          <label class="assist-input-wrap" for="chat-input">
+            <span class="assist-input-icon" aria-hidden="true">↳</span>
+            <input id="chat-input" name="message" autocomplete="off" maxlength="1200" placeholder="Message Palindroid Assist…" aria-label="Message Palindroid Assist" required>
+          </label>
+          <button class="assist-send-button" type="submit" aria-label="Send message">Send <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="assist-composer-foot">
+          <span>Clear, practical guidance. No need to have everything figured out.</span>
+          <span>DON'T SHARE PASSWORDS OR PRIVATE ACCOUNT DETAILS.</span>
+        </div>
+        <p class="form-message assist-status-message" id="chat-message" role="status"></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
