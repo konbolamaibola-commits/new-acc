@@ -1,8 +1,9 @@
+
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY } from "./config.js";
 
-const $ = (selector) => document.querySelector(selector);
-const $$ = (selector) => [...document.querySelectorAll(selector)];
+const $ = selector => document.querySelector(selector);
+const $$ = selector => [...document.querySelectorAll(selector)];
 
 const configured =
   SUPABASE_URL &&
@@ -30,11 +31,14 @@ function toast(message) {
   el.classList.add("show");
 
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+  toastTimer = setTimeout(() => {
+    el.classList.remove("show");
+  }, 3000);
 }
 
 function setMessage(el, message, isError = false) {
   if (!el) return;
+
   el.textContent = message;
   el.classList.toggle("error", isError);
 }
@@ -52,32 +56,13 @@ function needSupabase() {
     toast("Connect Supabase first. Check config.js.");
     return false;
   }
+
   return true;
 }
 
-function openAuth(mode = "signin") {
-  setAuthMode(mode);
-  openDialog(authDialog);
-}
-
-function openRequest(service = "") {
-  if (service && $("#request-service")) {
-    $("#request-service").value = service;
-  }
-
-  setMessage($("#project-message"), "");
-
-  if (!currentUser) {
-    openAuth("signin");
-    setMessage(
-      $("#auth-message"),
-      "You can explore Palindroid freely. Sign in to submit and manage project requests."
-    );
-    return;
-  }
-
-  openDialog(requestDialog);
-}
+/* =====================================
+   AUTHENTICATION UI
+===================================== */
 
 function setAuthMode(mode) {
   authMode = mode;
@@ -102,8 +87,13 @@ function setAuthMode(mode) {
       : "Sign in <span>↗</span>";
   }
 
-  if ($("#name-label")) $("#name-label").hidden = !signup;
-  if ($("#auth-name")) $("#auth-name").required = signup;
+  if ($("#name-label")) {
+    $("#name-label").hidden = !signup;
+  }
+
+  if ($("#auth-name")) {
+    $("#auth-name").required = signup;
+  }
 
   if ($("#auth-password")) {
     $("#auth-password").autocomplete = signup
@@ -121,24 +111,32 @@ function setAuthMode(mode) {
   setMessage($("#auth-message"), "");
 }
 
+function openAuth(mode = "signin") {
+  setAuthMode(mode);
+  openDialog(authDialog);
+}
+
 function updateAuthUI() {
   const button = $("#auth-open");
   if (!button) return;
 
   if (currentUser) {
-    const first = (
+    const name =
       currentUser.user_metadata?.full_name ||
       currentUser.email ||
-      "Account"
-    ).split(" ")[0];
+      "Account";
 
-    button.textContent = first;
+    button.textContent = name.split(" ")[0];
     button.title = currentUser.email || "Your account";
   } else {
     button.textContent = "Sign in";
     button.title = "Sign in to your account";
   }
 }
+
+/* =====================================
+   SESSION
+===================================== */
 
 async function refreshSession() {
   if (!configured) {
@@ -148,272 +146,50 @@ async function refreshSession() {
 
   const { data, error } = await supabase.auth.getSession();
 
-  if (error) console.error("Session check:", error.message);
+  if (error) {
+    console.error("Session check:", error.message);
+  }
 
   currentUser = data?.session?.user ?? null;
   updateAuthUI();
 }
 
-function escapeHtml(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[char]);
-}
+/* =====================================
+   GOOGLE SIGN-IN
+===================================== */
 
-async function loadProjects() {
-  const list = $("#project-list");
-  if (!list) return;
+$("#google-signin")?.addEventListener("click", async () => {
+  if (!needSupabase()) return;
 
-  if (!currentUser) {
-    list.innerHTML =
-      '<div class="empty-projects">Sign in to view your project requests.</div>';
-    return;
-  }
+  const button = $("#google-signin");
+  button.disabled = true;
 
-  list.innerHTML =
-    '<div class="loading-row">Loading your projects…</div>';
+  setMessage($("#auth-message"), "Opening Google sign-in…");
 
-  const { data, error } = await supabase
-    .from("project_requests")
-    .select("id, project_name, service_type, status, created_at, budget, timeline")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    list.innerHTML = `
-      <div class="empty-projects">
-        Could not load requests.
-        <small>${escapeHtml(error.message)}</small>
-      </div>`;
-    return;
-  }
-
-  if (!data?.length) {
-    list.innerHTML =
-      '<div class="empty-projects">No requests yet. Start with your first project.</div>';
-    return;
-  }
-
-  list.innerHTML = data.map(project => {
-    const date = new Date(project.created_at).toLocaleDateString(
-      undefined,
-      { day: "numeric", month: "short", year: "numeric" }
-    );
-
-    return `
-      <article class="project-row">
-        <div>
-          <h3>${escapeHtml(project.project_name)}</h3>
-          <p>${escapeHtml(project.service_type)} · ${date}</p>
-          <time>
-            ${escapeHtml(project.budget || "Budget not set")}
-            · ${escapeHtml(project.timeline || "Flexible")}
-          </time>
-        </div>
-        <span class="project-status">
-          ${escapeHtml(
-            (project.status || "received").replaceAll("_", " ").toUpperCase()
-          )}
-        </span>
-      </article>`;
-  }).join("");
-}
-
-/* ---------------------------------
-   SIDE MENU AND NAVIGATION
----------------------------------- */
-
-const moreButton = $("#more-button");
-const moreMenu = $("#more-menu");
-
-if (moreButton && moreMenu) {
-  moreButton.addEventListener("click", () => {
-    const isOpen = moreMenu.hidden;
-    moreMenu.hidden = !isOpen;
-    moreButton.setAttribute("aria-expanded", String(isOpen));
-  });
-
-  document.addEventListener("click", event => {
-    if (
-      !moreMenu.contains(event.target) &&
-      !moreButton.contains(event.target)
-    ) {
-      moreMenu.hidden = true;
-      moreButton.setAttribute("aria-expanded", "false");
-    }
-  });
-}
-
-function openNamed(name) {
-  if (moreMenu) moreMenu.hidden = true;
-  if (moreButton) moreButton.setAttribute("aria-expanded", "false");
-
-  if (name === "dashboard") {
-    if (!currentUser) {
-      openAuth("signin");
-      return;
-    }
-
-    if ($("#dashboard-email")) {
-      $("#dashboard-email").textContent = currentUser.email || "Signed in";
-    }
-
-    loadProjects();
-    openDialog(dashboardDialog);
-  }
-
-  if (name === "ai") {
-    // Open the new full-page Palindroid Assist interface.
-    window.location.href = "./assist.html";
-  }
-}
-
-$$("[data-open]").forEach(button => {
-  button.addEventListener("click", () => {
-    openNamed(button.dataset.open);
-  });
-});
-
-$("#auth-open")?.addEventListener("click", () => {
-  if (currentUser) openNamed("dashboard");
-  else openAuth("signin");
-});
-
-$("#request-open")?.addEventListener("click", () => openRequest());
-$("#hero-request")?.addEventListener("click", () => openRequest());
-$("#contact-request")?.addEventListener("click", () => openRequest());
-
-$("#dashboard-new-request")?.addEventListener("click", () => {
-  closeDialog(dashboardDialog);
-  openRequest();
-});
-
-$$("[data-auth-mode]").forEach(button => {
-  button.addEventListener("click", () => {
-    setAuthMode(button.dataset.authMode);
-  });
-});
-
-$$(".service-request").forEach(button => {
-  button.addEventListener("click", () => {
-    openRequest(button.dataset.service);
-  });
-});
-
-$$(".plan-request").forEach(button => {
-  button.addEventListener("click", () => {
-    const plan = button.dataset.plan;
-
-    openRequest("Custom project");
-
-    if (currentUser && $("#project-form textarea")) {
-      $("#project-form textarea").value =
-        `I'm interested in the ${plan} project approach. Please help me understand the scope and quote.\n\n`;
-
-      $("#project-form textarea").focus();
-    }
-  });
-});
-
-$("#focus-search")?.addEventListener("click", () => {
-  $("#service-search")?.focus();
-  $("#catalogue")?.scrollIntoView({ behavior: "smooth" });
-});
-
-/* ---------------------------------
-   MOBILE NAVIGATION
----------------------------------- */
-
-$("#mobile-menu")?.addEventListener("click", () => {
-  const nav = document.querySelector(".primary-nav");
-  if (!nav) return;
-
-  const isVisible = getComputedStyle(nav).display !== "none";
-
-  nav.style.display = isVisible ? "none" : "flex";
-  nav.style.position = "absolute";
-  nav.style.top = "68px";
-  nav.style.left = "0";
-  nav.style.right = "0";
-  nav.style.padding = "20px 6%";
-  nav.style.background = "#0d150f";
-  nav.style.flexDirection = "column";
-});
-
-$$(".primary-nav a").forEach(link => {
-  link.addEventListener("click", () => {
-    if (window.innerWidth <= 680) {
-      const nav = document.querySelector(".primary-nav");
-      if (nav) nav.style.display = "none";
-    }
-  });
-});
-
-/* ---------------------------------
-   SERVICE SEARCH AND FILTERS
----------------------------------- */
-
-let activeFilter = "all";
-
-function filterServices() {
-  const search = $("#service-search");
-  const empty = $("#empty-services");
-
-  if (!search) return;
-
-  const term = search.value.trim().toLowerCase();
-  let visible = 0;
-
-  $$(".service-card").forEach(card => {
-    const matchesFilter =
-      activeFilter === "all" ||
-      card.dataset.category === activeFilter;
-
-    const matchesSearch =
-      !term ||
-      `${card.dataset.search || ""} ${card.innerText}`
-        .toLowerCase()
-        .includes(term);
-
-    const show = matchesFilter && matchesSearch;
-
-    card.hidden = !show;
-    if (show) visible++;
-  });
-
-  if (empty) empty.hidden = visible > 0;
-}
-
-$("#service-search")?.addEventListener("input", filterServices);
-
-$$(".filter-chip").forEach(button => {
-  button.addEventListener("click", () => {
-    activeFilter = button.dataset.filter;
-
-    $$(".filter-chip").forEach(chip => {
-      chip.classList.toggle("active", chip === button);
+  try {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin
+      }
     });
 
-    filterServices();
-  });
-});
+    if (error) throw error;
 
-document.addEventListener("keydown", event => {
-  if (
-    event.key === "/" &&
-    !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)
-  ) {
-    event.preventDefault();
-    $("#service-search")?.focus();
+  } catch (error) {
+    setMessage(
+      $("#auth-message"),
+      error.message || "Google sign-in could not start.",
+      true
+    );
+
+    button.disabled = false;
   }
 });
 
-/* ---------------------------------
-   AUTHENTICATION
----------------------------------- */
+/* =====================================
+   AUTH FORM
+===================================== */
 
 $("#auth-form")?.addEventListener("submit", async event => {
   event.preventDefault();
@@ -457,6 +233,7 @@ $("#auth-form")?.addEventListener("submit", async event => {
           "Account created. Check your email to confirm, then sign in."
         );
       }
+
     } else {
       const { data, error } =
         await supabase.auth.signInWithPassword({
@@ -471,40 +248,131 @@ $("#auth-form")?.addEventListener("submit", async event => {
       closeDialog(authDialog);
       toast("You're signed in.");
     }
+
   } catch (error) {
     setMessage(
       $("#auth-message"),
-      error.message || "Could not complete sign in.",
+      error.message || "Could not complete authentication.",
       true
     );
+
   } finally {
     submit.disabled = false;
   }
 });
 
-/* ---------------------------------
-   SIGN OUT
----------------------------------- */
+$$("[data-auth-mode]").forEach(button => {
+  button.addEventListener("click", () => {
+    setAuthMode(button.dataset.authMode);
+  });
+});
 
-$("#signout-button")?.addEventListener("click", async () => {
-  if (!supabase) return;
+/* =====================================
+   SAFE HTML
+===================================== */
 
-  const { error } = await supabase.auth.signOut();
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
 
-  if (error) {
-    toast(error.message);
+/* =====================================
+   PROJECT DASHBOARD
+===================================== */
+
+async function loadProjects() {
+  const list = $("#project-list");
+  if (!list) return;
+
+  if (!currentUser) {
+    list.innerHTML =
+      '<div class="empty-projects">Sign in to view your project requests.</div>';
     return;
   }
 
-  currentUser = null;
-  updateAuthUI();
-  closeDialog(dashboardDialog);
-  toast("Signed out.");
-});
+  list.innerHTML =
+    '<div class="loading-row">Loading your projects…</div>';
 
-/* ---------------------------------
-   PROJECT REQUEST SUBMISSION
----------------------------------- */
+  const { data, error } = await supabase
+    .from("project_requests")
+    .select(
+      "id, project_name, service_type, status, created_at, budget, timeline"
+    )
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    list.innerHTML = `
+      <div class="empty-projects">
+        Could not load requests.
+        <small>${escapeHtml(error.message)}</small>
+      </div>`;
+    return;
+  }
+
+  if (!data?.length) {
+    list.innerHTML =
+      '<div class="empty-projects">No requests yet. Start with your first project.</div>';
+    return;
+  }
+
+  list.innerHTML = data.map(project => {
+    const date = new Date(project.created_at).toLocaleDateString(
+      undefined,
+      { day: "numeric", month: "short", year: "numeric" }
+    );
+
+    return `
+      <article class="project-row">
+        <div>
+          <h3>${escapeHtml(project.project_name)}</h3>
+          <p>${escapeHtml(project.service_type)} · ${date}</p>
+          <time>
+            ${escapeHtml(project.budget || "Budget not set")}
+            · ${escapeHtml(project.timeline || "Flexible")}
+          </time>
+        </div>
+
+        <span class="project-status">
+          ${escapeHtml(
+            (project.status || "received")
+              .replaceAll("_", " ")
+              .toUpperCase()
+          )}
+        </span>
+      </article>
+    `;
+  }).join("");
+}
+
+/* =====================================
+   REQUEST FORM
+===================================== */
+
+function openRequest(service = "") {
+  if (service && $("#request-service")) {
+    $("#request-service").value = service;
+  }
+
+  setMessage($("#project-message"), "");
+
+  if (!currentUser) {
+    openAuth("signin");
+
+    setMessage(
+      $("#auth-message"),
+      "Sign in to submit and manage project requests."
+    );
+
+    return;
+  }
+
+  openDialog(requestDialog);
+}
 
 $("#project-form")?.addEventListener("submit", async event => {
   event.preventDefault();
@@ -523,26 +391,49 @@ $("#project-form")?.addEventListener("submit", async event => {
     return;
   }
 
-  // Save the form reference before awaiting the database.
   const form = event.currentTarget;
   const formData = new FormData(form);
 
-  const details = String(formData.get("details") || "").trim();
+  const details = String(
+    formData.get("details") || ""
+  ).trim();
 
   const payload = {
     user_id: currentUser.id,
-    project_name: String(formData.get("project_name") || "").trim(),
-    service_type: String(formData.get("service_type") || ""),
-    budget: String(formData.get("budget") || "Not sure yet"),
-    timeline: String(formData.get("timeline") || "Flexible"),
-    details: (details || "No additional details provided.").slice(0, 3000)
+    project_name: String(
+      formData.get("project_name") || ""
+    ).trim(),
+    service_type: String(
+      formData.get("service_type") || ""
+    ),
+    budget: String(
+      formData.get("budget") || "Not sure yet"
+    ),
+    timeline: String(
+      formData.get("timeline") || "Flexible"
+    ),
+    details: (
+      details || "No additional details provided."
+    ).slice(0, 3000)
   };
+
+  if (!payload.project_name || !payload.service_type) {
+    setMessage(
+      $("#project-message"),
+      "Please enter your project name and service type.",
+      true
+    );
+    return;
+  }
 
   const submit = form.querySelector('button[type="submit"]');
 
   if (submit) submit.disabled = true;
 
-  setMessage($("#project-message"), "Saving your request…");
+  setMessage(
+    $("#project-message"),
+    "Saving your request…"
+  );
 
   try {
     const { error } = await supabase
@@ -551,7 +442,6 @@ $("#project-form")?.addEventListener("submit", async event => {
 
     if (error) throw error;
 
-    // Use the saved form reference, not event.currentTarget.
     form.reset();
 
     setMessage(
@@ -571,28 +461,291 @@ $("#project-form")?.addEventListener("submit", async event => {
       error.message || "Could not save the request.",
       true
     );
+
   } finally {
     if (submit) submit.disabled = false;
   }
 });
 
-/* ---------------------------------
-   LEGACY CHAT FORM
-   The new Assist page is opened through
-   the side menu. Keep this handler for
-   the existing homepage chat if present.
----------------------------------- */
+/* =====================================
+   SIGN OUT
+===================================== */
 
-function addChatMessage(text, role) {
+$("#signout-button")?.addEventListener("click", async () => {
+  if (!needSupabase()) return;
+
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    toast(error.message);
+    return;
+  }
+
+  currentUser = null;
+  updateAuthUI();
+
+  closeDialog(dashboardDialog);
+  toast("Signed out.");
+});
+
+/* =====================================
+   SIDE MENU
+===================================== */
+
+const moreButton = $("#more-button");
+const moreMenu = $("#more-menu");
+
+function closeMoreMenu() {
+  if (!moreMenu || !moreButton) return;
+
+  moreMenu.hidden = true;
+  moreButton.setAttribute("aria-expanded", "false");
+}
+
+if (moreButton && moreMenu) {
+  moreButton.addEventListener("click", () => {
+    const open = moreMenu.hidden;
+
+    moreMenu.hidden = !open;
+    moreButton.setAttribute("aria-expanded", String(open));
+  });
+
+  document.addEventListener("click", event => {
+    if (
+      !moreMenu.contains(event.target) &&
+      !moreButton.contains(event.target)
+    ) {
+      closeMoreMenu();
+    }
+  });
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") closeMoreMenu();
+  });
+}
+
+/* =====================================
+   NAVIGATION ACTIONS
+===================================== */
+
+function openNamed(name) {
+  closeMoreMenu();
+
+  if (name === "dashboard") {
+    if (!currentUser) {
+      openAuth("signin");
+      return;
+    }
+
+    if ($("#dashboard-email")) {
+      $("#dashboard-email").textContent =
+        currentUser.email || "Signed in";
+    }
+
+    loadProjects();
+    openDialog(dashboardDialog);
+  }
+
+  if (name === "ai") {
+    window.location.href = "./assist.html";
+  }
+}
+
+$$("[data-open]").forEach(button => {
+  button.addEventListener("click", () => {
+    openNamed(button.dataset.open);
+  });
+});
+
+$("#auth-open")?.addEventListener("click", () => {
+  if (currentUser) {
+    openNamed("dashboard");
+  } else {
+    openAuth("signin");
+  }
+});
+
+$("#request-open")?.addEventListener("click", () => {
+  openRequest();
+});
+
+$("#hero-request")?.addEventListener("click", () => {
+  openRequest();
+});
+
+$("#contact-request")?.addEventListener("click", () => {
+  openRequest();
+});
+
+$("#dashboard-new-request")?.addEventListener("click", () => {
+  closeDialog(dashboardDialog);
+  openRequest();
+});
+
+$$(".service-request").forEach(button => {
+  button.addEventListener("click", () => {
+    openRequest(button.dataset.service);
+  });
+});
+
+$$(".plan-request").forEach(button => {
+  button.addEventListener("click", () => {
+    const plan = button.dataset.plan;
+
+    openRequest("Custom project");
+
+    if (currentUser && $("#project-form textarea")) {
+      $("#project-form textarea").value =
+        `I'm interested in the ${plan} project approach. Please help me understand the scope and quote.\n\n`;
+
+      $("#project-form textarea").focus();
+    }
+  });
+});
+
+$("#focus-search")?.addEventListener("click", () => {
+  $("#service-search")?.focus();
+  $("#catalogue")?.scrollIntoView({
+    behavior: "smooth"
+  });
+});
+
+/* =====================================
+   MOBILE NAVIGATION
+===================================== */
+
+const mobileMenuButton = $("#mobile-menu");
+const primaryNav = $(".primary-nav");
+
+function closeMobileMenu() {
+  if (!mobileMenuButton || !primaryNav) return;
+
+  primaryNav.style.display = "";
+  mobileMenuButton.setAttribute("aria-expanded", "false");
+}
+
+mobileMenuButton?.addEventListener("click", () => {
+  if (!primaryNav) return;
+
+  const isOpen =
+    mobileMenuButton.getAttribute("aria-expanded") === "true";
+
+  if (isOpen) {
+    closeMobileMenu();
+    return;
+  }
+
+  primaryNav.style.display = "flex";
+  primaryNav.style.position = "absolute";
+  primaryNav.style.top = "68px";
+  primaryNav.style.left = "0";
+  primaryNav.style.right = "0";
+  primaryNav.style.padding = "20px 6%";
+  primaryNav.style.background = "#0d150f";
+  primaryNav.style.flexDirection = "column";
+  primaryNav.style.gap = "20px";
+  primaryNav.style.borderBottom =
+    "1px solid rgba(184,255,104,.2)";
+  primaryNav.style.zIndex = "50";
+
+  mobileMenuButton.setAttribute("aria-expanded", "true");
+});
+
+primaryNav?.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", closeMobileMenu);
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 680) {
+    closeMobileMenu();
+  }
+});
+
+/* =====================================
+   SERVICE SEARCH AND FILTERS
+===================================== */
+
+let activeFilter = "all";
+
+function filterServices() {
+  const search = $("#service-search");
+  const empty = $("#empty-services");
+
+  if (!search) return;
+
+  const term = search.value.trim().toLowerCase();
+  let visible = 0;
+
+  $$(".service-card").forEach(card => {
+    const matchesFilter =
+      activeFilter === "all" ||
+      card.dataset.category === activeFilter;
+
+    const matchesSearch =
+      !term ||
+      `${card.dataset.search || ""} ${card.innerText}`
+        .toLowerCase()
+        .includes(term);
+
+    const show = matchesFilter && matchesSearch;
+
+    card.hidden = !show;
+
+    if (show) visible++;
+  });
+
+  if (empty) {
+    empty.hidden = visible > 0;
+  }
+}
+
+$("#service-search")?.addEventListener(
+  "input",
+  filterServices
+);
+
+$$(".filter-chip").forEach(button => {
+  button.addEventListener("click", () => {
+    activeFilter = button.dataset.filter || "all";
+
+    $$(".filter-chip").forEach(chip => {
+      chip.classList.toggle("active", chip === button);
+    });
+
+    filterServices();
+  });
+});
+
+document.addEventListener("keydown", event => {
+  if (
+    event.key === "/" &&
+    !["INPUT", "TEXTAREA"].includes(
+      document.activeElement?.tagName
+    )
+  ) {
+    event.preventDefault();
+    $("#service-search")?.focus();
+  }
+});
+
+/* =====================================
+   HOMEPAGE AI CHAT
+===================================== */
+
+function addChatMessage(messageText, role) {
   const windowEl = $("#chat-window");
   if (!windowEl) return;
 
   const message = document.createElement("div");
 
   message.className =
-    `chat-bubble ${role === "user" ? "user-bubble" : "assistant-bubble"}`;
+    `chat-bubble ${
+      role === "user"
+        ? "user-bubble"
+        : "assistant-bubble"
+    }`;
 
-  message.textContent = text;
+  message.textContent = messageText;
 
   windowEl.append(message);
   windowEl.scrollTop = windowEl.scrollHeight;
@@ -605,10 +758,12 @@ $("#chat-form")?.addEventListener("submit", async event => {
 
   if (!currentUser) {
     openAuth("signin");
+
     setMessage(
       $("#auth-message"),
       "Sign in to use the homepage chat."
     );
+
     return;
   }
 
@@ -622,23 +777,33 @@ $("#chat-form")?.addEventListener("submit", async event => {
   input.value = "";
 
   const send = form.querySelector("button");
+
   if (send) send.disabled = true;
 
-  setMessage($("#chat-message"), "Palindroid Assist is thinking…");
+  setMessage(
+    $("#chat-message"),
+    "Palindroid Assist is thinking…"
+  );
 
   try {
-    const { data, error } = await supabase.functions.invoke(
-      "ai-assistant",
-      { body: { message } }
-    );
+    const { data, error } =
+      await supabase.functions.invoke(
+        "ai-assistant",
+        {
+          body: { message }
+        }
+      );
 
     if (error) throw error;
 
     if (!data?.reply) {
-      throw new Error("The AI function returned no reply.");
+      throw new Error(
+        "The AI function returned no reply."
+      );
     }
 
     addChatMessage(data.reply, "assistant");
+
     setMessage($("#chat-message"), "");
 
   } catch (error) {
@@ -652,22 +817,24 @@ $("#chat-form")?.addEventListener("submit", async event => {
       error.message || "AI request failed.",
       true
     );
+
   } finally {
     if (send) send.disabled = false;
   }
 });
 
-/* ---------------------------------
-   RESTORE SESSION
----------------------------------- */
+/* =====================================
+   AUTH STATE LISTENER
+===================================== */
 
 if (configured) {
-  refreshSession();
-
   supabase.auth.onAuthStateChange((_event, session) => {
     currentUser = session?.user ?? null;
     updateAuthUI();
   });
+
+  refreshSession();
+
 } else {
   updateAuthUI();
 
@@ -676,10 +843,16 @@ if (configured) {
   );
 }
 
-/* ---------------------------------
+/* =====================================
    FOOTER YEAR
----------------------------------- */
+===================================== */
 
 if ($("#year")) {
   $("#year").textContent = new Date().getFullYear();
 }
+
+/* =====================================
+   INITIAL SERVICE FILTER
+===================================== */
+
+filterServices();
