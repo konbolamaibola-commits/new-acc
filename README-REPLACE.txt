@@ -1,7 +1,7 @@
 PALINDROID — CLASSIC STUDIO WEBSITE PACK
 ========================================
 
-This build uses the classic editorial studio design you uploaded: charcoal and black surfaces, restrained emerald accents, considered typography, spacious layouts, and subtle motion.
+This build keeps the classic editorial studio look and adds a full interaction layer inspired by modern interactive website builders. The main page and the separate Assist page each have their own animated 3D object. Sections, cards, concept previews, process steps, pricing cards, and navigation react to pointer movement or clicks. It remains a lightweight HTML/CSS/JavaScript site; no 3D library or build step is required.
 
 FILES IN THIS PACK
 - index.html  Main website, sections, dialogs, workspace and AI interface
@@ -9,6 +9,9 @@ FILES IN THIS PACK
 - app.js      Supabase sign-in, Google OAuth, project requests, customer workspace, search and navigation
 - agent.js    Palindroid Assist chat and approved project actions
 - favicon.svg  Palindroid browser icon
+- hero-motion.js Hero sculpture pointer depth and scroll reveals
+- experience.js Per-section 3D objects, cursor tilt, clickable concept previews, expandable process steps, pricing-card actions, navigation tracking, and Assist idea-orbit interactions
+- assist.html / assist.css / assist-ui.js  Standalone Palindroid Assist page with its own interactive planning object
 
 IMPORTANT — KEEP YOUR EXISTING BACKEND FILES
 Place these files in the same website root folder as your existing config.js (it must contain your current SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY exports). The included agent.js replaces the old assistant bridge.
@@ -25,8 +28,8 @@ BACKEND NOTES
 
 LOCAL PREVIEW
 1. Extract the ZIP.
-2. Copy the four files into your website's root folder.
-3. Keep config.js and agent.js beside them.
+2. Replace the matching website files with the complete contents of this folder, including hero-motion.js and the Assist files.
+3. Keep your real config.js beside app.js and agent.js. Do not replace config.js with a placeholder.
 4. Run a local web server (for example: npx serve .) rather than opening index.html directly, because the JavaScript files use ES modules.
 
 DEPLOY

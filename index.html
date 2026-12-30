@@ -10,9 +10,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=8">
   <script type="module" src="app.js?v=6"></script>
   <script type="module" src="agent.js?v=3"></script>
+  <script type="module" src="hero-motion.js?v=1"></script>
+  <script defer src="experience.js?v=1"></script>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
@@ -23,7 +25,7 @@
     </a>
     <button class="menu-toggle" id="mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
     <nav class="main-nav" id="main-nav" aria-label="Main navigation">
-      <a href="#services">Services</a><a href="#work">Selected work</a><a href="#process">Our process</a><a href="#about">About</a>
+      <a href="#services">Services</a><a href="#work">Selected work</a><a href="#process">Our process</a><a href="#about">About</a><a class="nav-assist" href="assist.html">Assist <span>↗</span></a>
     </nav>
     <div class="header-actions">
       <button class="header-account" id="auth-open" type="button">Sign in</button>
@@ -43,7 +45,7 @@
       </div>
       <div class="hero-art" aria-label="Abstract emerald digital design composition">
         <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-glow"></div>
-        <div class="art-core"><div class="core-ring"></div><div class="core-symbol">P<span>.</span></div><div class="core-caption">IDEAS IN<br>MOTION</div></div>
+        <div class="art-core"><div class="core-ring"></div><div class="core-depth" aria-hidden="true"></div><div class="core-symbol">P<span>.</span></div><div class="core-caption">IDEAS IN<br>MOTION</div></div>
         <div class="float-card card-top"><span class="card-kicker">DIGITAL PRESENCE</span><strong>01<span>/</span>04</strong><div class="card-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
         <div class="float-card card-bottom"><span class="mini-spark">✳</span><div><small>BUILT WITH INTENT</small><strong>Designed to move<br>your business forward.</strong></div></div>
         <div class="art-index">FIG. 001 — THE STARTING POINT</div>
@@ -102,7 +104,7 @@
 
   <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>pali<span class="brand-light">ndroid</span><i>®</i></span></a><span class="footer-center">DIGITAL EXPERIENCES, MADE DISTINCT.</span><a class="back-top" href="#home">BACK TO TOP ↑</a><div class="footer-bottom"><span>© <span id="year"></span> PALINDROID STUDIO</span><span>INDEPENDENT DIGITAL STUDIO · INDIA</span><span>BUILT WITH INTENT <b>✳</b></span></div></footer>
 
-  <aside class="more-menu" id="more-menu" hidden aria-label="More options"><div class="more-menu-head"><span>PALINDROID / MENU</span><button type="button" id="more-close" aria-label="Close menu">×</button></div><button type="button" data-open="dashboard">Customer workspace <span>↗</span></button><button type="button" data-open="ai">Palindroid Assist <span>↗</span></button><a href="#approach">Pricing approach <span>↗</span></a><a href="#contact">Contact studio <span>↗</span></a><button type="button" id="menu-signout">Sign out <span>↗</span></button><p>Thoughtful digital, built with intent.</p></aside>
+  <aside class="more-menu" id="more-menu" hidden aria-label="More options"><div class="more-menu-head"><span>PALINDROID / MENU</span><button type="button" id="more-close" aria-label="Close menu">×</button></div><button type="button" data-open="dashboard">Customer workspace <span>↗</span></button><a href="assist.html">Palindroid Assist <span>↗</span></a><a href="#approach">Pricing approach <span>↗</span></a><a href="#contact">Contact studio <span>↗</span></a><button type="button" id="menu-signout">Sign out <span>↗</span></button><p>Thoughtful digital, built with intent.</p></aside>
 
   <dialog class="site-dialog" id="auth-dialog"><form method="dialog" class="dialog-top"><span>PALINDROID / ACCOUNT</span><button class="dialog-close" aria-label="Close" value="cancel">×</button></form><div class="dialog-content"><p class="dialog-eyebrow">YOUR WORKSPACE</p><h2 id="auth-title">Welcome <em>back.</em></h2><p class="dialog-description" id="auth-description">Sign in to manage your projects.</p><div class="auth-switch"><button type="button" data-auth-mode="signin" class="selected">Sign in</button><button type="button" data-auth-mode="signup">Create account</button></div><form id="auth-form"><label id="name-label" for="auth-name" hidden>YOUR NAME</label><input id="auth-name" type="text" autocomplete="name" placeholder="Your name" hidden><label for="auth-email">EMAIL ADDRESS</label><input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required><label for="auth-password">PASSWORD</label><input id="auth-password" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required><button class="button button-primary dialog-submit" id="auth-submit" type="submit">Sign in ↗</button></form><button class="google-signin" id="google-signin" type="button"><b>G</b> Continue with Google</button><p class="dialog-message" id="auth-message" role="status"></p></div></dialog>
 
