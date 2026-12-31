@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b09">
+<title>Customer Workspace — Palindroid</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="workspace.css?v=1">
+<script type="module" src="workspace.js?v=1"></script>
+</head>
+<body>
+<div class="transition-screen" id="transition-screen" aria-hidden="true"><div class="transition-orb"></div><span>PALINDROID</span><small>YOUR WORKSPACE IS OPENING</small></div>
+<header class="ws-header"><a class="ws-brand" href="index.html"><span class="brand-mark"><i></i><i></i><i></i><i></i></span>pali<span>ndroid</span></a><nav><a href="index.html">Main website ↗</a><a href="assist.html">Assist ↗</a></nav><button id="signout" class="ws-signout" hidden>Sign out</button></header>
+<main class="ws-main">
+<section class="ws-welcome"><div><p class="eyebrow">PALINDROID / CUSTOMER SPACE</p><h1>Your work,<br><em>in motion.</em></h1><p class="lead">Track your projects, review progress and keep every update in one place.</p></div><div class="welcome-object" id="welcome-object" role="button" tabindex="0" aria-label="Change workspace accent"><div class="object-ring"></div><div class="object-core">P<span>.</span></div><small>CLICK TO<br>SHIFT FORM</small></div></section>
+<section class="auth-panel" id="auth-panel"><p class="eyebrow">YOUR PRIVATE WORKSPACE</p><h2>Sign in to continue.</h2><p>Your orders and project details are only visible to your account.</p><form id="login-form"><label for="email">EMAIL ADDRESS</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" minlength="6" placeholder="Your password" required><button class="primary" type="submit" id="login-submit">Open my workspace ↗</button><button class="google" type="button" id="google-login"><b>G</b> Continue with Google</button><p class="form-note" id="auth-note" role="status"></p></form><p class="auth-foot">New to Palindroid? <a href="index.html">Create an account on the main website</a>.</p></section>
+<div id="workspace-content" hidden>
+<section class="ws-summary"><div><p class="eyebrow">YOUR OVERVIEW</p><h2>Welcome back<span id="customer-name">.</span></h2><p id="customer-email" class="muted"></p></div><a class="primary compact" href="index.html#contact">Start another project ↗</a></section>
+<section class="stats-grid"><article class="stat-card"><span>YOUR ORDERS</span><strong id="order-count">—</strong><small>Projects submitted</small></article><article class="stat-card"><span>IN PROGRESS</span><strong id="active-count">—</strong><small>Currently being worked on</small></article><article class="stat-card"><span>COMPLETED</span><strong id="completed-count">—</strong><small>Ready for you</small></article></section>
+<section class="orders-section"><div class="section-heading"><div><p class="eyebrow">PROJECT TRACKER</p><h2>Your orders</h2></div><span class="live-pill"><i></i> PRIVATE VIEW</span></div><div id="orders-list" class="orders-list"><div class="loading-row">Loading your projects…</div></div></section>
+<section class="lower-grid"><article class="info-card"><p class="eyebrow">PAYMENTS</p><h3>Transactions</h3><p>Payment records and downloadable receipts will appear here when they are connected to your project.</p><div class="empty-state">No transaction records available yet.</div></article><article class="info-card"><p class="eyebrow">LIVE REVIEW</p><h3>Website previews</h3><p>When your team shares a preview link, you’ll be able to open it and review your website here.</p><div class="empty-state">No preview links shared yet.</div></article></section>
+</div>
+</main><footer><span>PALINDROID © 2026</span><span>MADE WITH INTENT.</span></footer>
+</body></html>

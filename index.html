@@ -15,9 +15,11 @@
   <script type="module" src="agent.js?v=3"></script>
   <script type="module" src="hero-motion.js?v=1"></script>
   <script defer src="experience.js?v=1"></script>
+  <script defer src="workspace-transition.js?v=1"></script>
 </head>
 <body>
   <div class="noise" aria-hidden="true"></div>
+  <div class="site-transition" id="site-transition" aria-hidden="true"><div class="site-transition-orb"></div><strong>PALINDROID</strong><small>OPENING YOUR WORKSPACE</small></div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Palindroid home">
       <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
@@ -29,6 +31,7 @@
     </nav>
     <div class="header-actions">
       <button class="header-account" id="auth-open" type="button">Sign in</button>
+      <a class="workspace-entry" href="workspace.html" data-workspace-link>Workspace <span>↗</span></a>
       <button class="header-cta" id="request-open" type="button">Start a project <span>↗</span></button>
       <button class="more-button" id="more-button" type="button" aria-label="More options" aria-expanded="false" aria-controls="more-menu">•••</button>
     </div>
@@ -104,7 +107,7 @@
 
   <footer class="site-footer"><a class="brand" href="#home"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>pali<span class="brand-light">ndroid</span><i>®</i></span></a><span class="footer-center">DIGITAL EXPERIENCES, MADE DISTINCT.</span><a class="back-top" href="#home">BACK TO TOP ↑</a><div class="footer-bottom"><span>© <span id="year"></span> PALINDROID STUDIO</span><span>INDEPENDENT DIGITAL STUDIO · INDIA</span><span>BUILT WITH INTENT <b>✳</b></span></div></footer>
 
-  <aside class="more-menu" id="more-menu" hidden aria-label="More options"><div class="more-menu-head"><span>PALINDROID / MENU</span><button type="button" id="more-close" aria-label="Close menu">×</button></div><button type="button" data-open="dashboard">Customer workspace <span>↗</span></button><a href="assist.html">Palindroid Assist <span>↗</span></a><a href="#approach">Pricing approach <span>↗</span></a><a href="#contact">Contact studio <span>↗</span></a><button type="button" id="menu-signout">Sign out <span>↗</span></button><p>Thoughtful digital, built with intent.</p></aside>
+  <aside class="more-menu" id="more-menu" hidden aria-label="More options"><div class="more-menu-head"><span>PALINDROID / MENU</span><button type="button" id="more-close" aria-label="Close menu">×</button></div><a href="workspace.html" data-workspace-link>Customer workspace <span>↗</span></a><a href="assist.html">Palindroid Assist <span>↗</span></a><a href="#approach">Pricing approach <span>↗</span></a><a href="#contact">Contact studio <span>↗</span></a><button type="button" id="menu-signout">Sign out <span>↗</span></button><p>Thoughtful digital, built with intent.</p></aside>
 
   <dialog class="site-dialog" id="auth-dialog"><form method="dialog" class="dialog-top"><span>PALINDROID / ACCOUNT</span><button class="dialog-close" aria-label="Close" value="cancel">×</button></form><div class="dialog-content"><p class="dialog-eyebrow">YOUR WORKSPACE</p><h2 id="auth-title">Welcome <em>back.</em></h2><p class="dialog-description" id="auth-description">Sign in to manage your projects.</p><div class="auth-switch"><button type="button" data-auth-mode="signin" class="selected">Sign in</button><button type="button" data-auth-mode="signup">Create account</button></div><form id="auth-form"><label id="name-label" for="auth-name" hidden>YOUR NAME</label><input id="auth-name" type="text" autocomplete="name" placeholder="Your name" hidden><label for="auth-email">EMAIL ADDRESS</label><input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" required><label for="auth-password">PASSWORD</label><input id="auth-password" type="password" autocomplete="current-password" placeholder="At least 6 characters" minlength="6" required><button class="button button-primary dialog-submit" id="auth-submit" type="submit">Sign in ↗</button></form><button class="google-signin" id="google-signin" type="button"><b>G</b> Continue with Google</button><p class="dialog-message" id="auth-message" role="status"></p></div></dialog>
 
