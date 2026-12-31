@@ -1,0 +1,12 @@
+:root{--green:#ff9c55;--orange:#ff9c55}
+body{background:radial-gradient(ellipse at 80% 5%,#f477312f,transparent 34%),radial-gradient(ellipse at 10% 70%,#7e371f20,transparent 38%),var(--bg)}
+.brand-mark i{background:#ff9c55}.ws-header nav a:hover,.eyebrow,h1 em{color:#ffad70}
+.welcome-object{perspective:900px;transform-style:preserve-3d}
+.object-ring{border-color:#ff9c5590;box-shadow:0 0 65px #f4773130,inset 0 0 45px #f4773120}
+.object-core{background:radial-gradient(circle at 28% 22%,#ffc08f,#f47731 48%,#39190b 82%);border-color:#ffb47d;box-shadow:18px 20px 50px #000,inset 0 1px 20px #ffc08f66,0 0 45px #f4773138;transform:rotate(-12deg) translateZ(22px)}
+.welcome-object:hover .object-core{transform:rotate(2deg) translateZ(42px) scale(1.06)}
+.auth-panel,.stat-card,.info-card{box-shadow:0 22px 60px #0005,inset 0 1px #ffbe8f0b}
+.primary{background:linear-gradient(135deg,#ffc08f,#ff8738);color:#261107}.primary:hover{background:#ffd0ad}
+.auth-panel input:focus{border-color:#ff9c55}.order-card:hover{border-color:#ff9c55}
+.status{border-color:#ff9c5566;color:#ffb47d}.live-pill i{background:#ff9c55;box-shadow:0 0 10px #ff9c55}
+.transition-screen{background:#271309}.transition-orb{background:radial-gradient(circle at 35% 30%,#ffd0a0,#f47731 48%,#4a210e 72%);box-shadow:0 0 100px #ff8a3d88}
